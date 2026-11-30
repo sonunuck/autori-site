@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엑셀 자동 취합 — 오토리</title>
+<meta name="description" content="지점·거래처 엑셀, 폴더에 넣어 두면 합치고 검산하고 보고서까지. 견본을 보내 주시면 되는지부터 무료로 확인합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오토리">
+<meta property="og:title" content="지점·거래처 엑셀 손으로 합치던 월요일의 끝 — 오토리">
+<meta property="og:description" content="폴더에 넣어 두면 합치고 · 검산하고 · 보고서까지. 되는지부터 무료로 확인합니다.">
+<meta property="og:url" content="https://autori.kr/excel/">
+<meta property="og:image" content="https://autori.kr/excel/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://autori.kr/excel/">
+<link rel="icon" href="/assets/favicon.png?v=3" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#16191d; --char:#22272d; --char2:#2c333a; --line:#3a424b;
+  --lime:#d7ff3c; --lime-d:#b5e000; --white:#fff; --gray:#9aa3ad;
+  --paper:#ffffff; --paper2:#f3f4f2; --text:#16191d; --sub:#5b636b;
+  --red:#ff4d4d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0e1013;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all;color:var(--text)}
+.page{max-width:640px;margin:0 auto;background:var(--paper);overflow:hidden}
+section{padding:80px 24px;text-align:center;position:relative}
+.dk{background:var(--char);color:#fff}
+.dk2{background:var(--ink);color:#fff}
+.lt{background:var(--paper2)}
+h1,h2,h3{font-weight:900;letter-spacing:-.04em;line-height:1.25}
+h2{font-size:34px}
+.big{font-size:44px}
+.huge{font-size:64px;line-height:1.05}
+p.s{font-size:18px;color:var(--sub);margin-top:16px}
+.dk p.s,.dk2 p.s{color:#c6ccd2}
+.lime{color:var(--lime)}
+.lt .lime,.pp .lime{color:#6f8f00}
+.red{color:var(--red)}
+.box{display:inline-block;background:var(--ink);color:#fff;padding:2px 12px;margin:2px 0}
+.box.l{background:var(--lime);color:var(--ink)}
+.box.g{background:#46505a;color:#fff}
+.mark{background:linear-gradient(transparent 55%,var(--lime) 55%)}
+.dk .mark,.dk2 .mark{background:none;color:var(--lime)}
+.label{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--lime);border:1px solid var(--lime);border-radius:99px;padding:4px 14px;margin-bottom:18px}
+.lt .label,.pp .label{color:#4b6100;border-color:#4b6100}
+.pp .down{color:#6f8f00}
+.down{font-size:26px;color:var(--lime);margin:18px 0;line-height:.6}
+.emoji{font-size:84px;line-height:1;margin-bottom:12px;display:block}
+.shot{margin:28px auto 0;border-radius:14px;overflow:hidden;border:1px solid #d9dcdf;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.shot img{display:block;width:100%}
+.cap{font-size:13px;color:var(--gray);margin-top:8px}
+.btn{display:block;max-width:440px;margin:32px auto 0;padding:20px;border-radius:14px;background:var(--lime);color:var(--ink);font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 0 0 4px rgba(215,255,60,.25)}
+.btn small{display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:2px}
+
+.hero{background:radial-gradient(120% 70% at 50% 35%,#3c4a00 0%,#151a06 45%,#0b0d06 100%);color:#fff;padding:64px 20px 72px}
+.hero .ed{display:inline-block;border:1px solid var(--lime);color:var(--lime);font-weight:800;font-size:13px;border-radius:99px;padding:3px 14px;letter-spacing:.1em}
+.hero h1{font-size:30px;margin-top:18px}
+.hero .glow{font-size:76px;color:var(--lime);text-shadow:0 0 28px rgba(215,255,60,.75),0 0 4px #fff;margin:10px 0 4px;letter-spacing:-.06em}
+.hero .sub{font-size:19px;font-weight:700;margin-top:10px}
+.hero .sub b{color:var(--lime)}
+
+.vs .who{font-size:19px;font-weight:700;color:var(--sub)}
+.vs .vsx{font-size:44px;font-weight:900;color:#c9cdd1;margin:18px 0}
+.vs h3{font-size:34px}
+.vs .res{display:inline-block;font-size:40px;font-weight:900;background:var(--ink);color:var(--lime);padding:6px 18px;margin-top:14px}
+.steps{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:36px}
+.step{width:100%;max-width:420px;background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:16px;color:#fff;font-size:18px;font-weight:700;position:relative}
+.step i{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-style:normal;background:var(--lime);color:var(--ink);font-size:12px;font-weight:900;border-radius:6px;padding:1px 10px}
+.arrow{color:#7c868f;font-size:14px}
+
+.cmp{display:grid;grid-template-columns:1fr 1.1fr;gap:12px;margin-top:32px;text-align:center;align-items:stretch}
+.cmp .col{border-radius:16px;padding:18px 10px}
+.cmp .me{background:#d5dade;color:#3a4148}
+.cmp .ai{background:var(--lime);color:var(--ink);border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(-10px)}
+.cmp h4{font-size:18px;font-weight:900;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.15);margin-bottom:6px}
+.cmp li{list-style:none;padding:10px 0;font-size:16px;border-bottom:1px solid rgba(0,0,0,.08)}
+.cmp .ai li{font-size:20px;font-weight:900}
+
+.chk{max-width:440px;margin:28px auto 0;display:flex;flex-direction:column;gap:12px;text-align:left}
+.chk div{background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;font-size:17px}
+.chk div b{background:var(--lime);padding:0 4px}
+.chk .no{color:#6b737b}
+.chk div::before{content:"☑ ";color:#9aa3ad;font-weight:900}
+.chk .yes::before{content:"✅ "}
+
+.year{max-width:440px;margin:28px auto 0}
+.year .a{background:var(--char);color:#fff;border-radius:16px 16px 0 0;padding:22px 16px}
+.year .a h4{color:var(--lime);font-size:22px;margin-bottom:12px}
+.year .b{background:#8a939b;color:#fff;border-radius:0 0 16px 16px;padding:18px 16px;width:86%;margin:0 auto}
+.year .row{display:flex;justify-content:space-around}
+.year .row div{font-size:15px}
+.year .row b{display:block;font-size:30px;font-weight:900}
+.year .b b{font-size:24px}
+
+.cards{display:flex;flex-direction:column;gap:16px;margin-top:32px;text-align:left}
+.pc{background:#fff;color:var(--ink);border:3px solid var(--lime);border-radius:18px;padding:20px 20px 18px;position:relative}
+.pc h4{font-size:22px;font-weight:900;padding-bottom:10px;border-bottom:1px solid #e4e7ea;margin-bottom:10px;padding-right:70px}
+.pc .av{position:absolute;right:16px;top:-14px;font-size:58px;line-height:1}
+.pc p{font-size:16px;color:#3e464e}
+.pc p b{background:var(--lime);color:var(--ink);padding:0 3px}
+.bubbles{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:24px}
+.bubbles span{background:#3a424b;color:#c6ccd2;border-radius:12px;padding:10px 16px;font-size:16px}
+
+.maker{background:#fff;border:1px solid #e4e7ea;border-radius:18px;padding:24px;margin-top:24px;text-align:left}
+.maker h4{text-align:center;font-size:22px}
+.maker .role{text-align:center;color:var(--sub);font-size:14px;margin-bottom:14px}
+.maker li{list-style:none;font-size:15px;color:#3e464e;padding:3px 0}
+.maker li::before{content:"· "}
+.letter{margin-top:28px;font-size:17px;line-height:1.8;color:#2b3137}
+.letter p{margin-bottom:18px}
+.letter b{font-weight:800}
+
+.tl{display:flex;flex-direction:column;gap:12px;margin-top:28px;text-align:left}
+.tl div{background:var(--char2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:#e9ecef;font-size:16px}
+.tl b{display:block;color:var(--lime);font-size:19px;margin-bottom:4px}
+
+.fit{max-width:460px;margin:24px auto 0;text-align:left}
+.fit li{list-style:none;padding:12px 0;border-bottom:1px solid #e2e5e8;font-size:17px;display:flex;gap:10px}
+.fit li::before{content:"✔";flex:none;width:24px;height:24px;border-radius:50%;background:#3fbf5f;color:#fff;font-size:13px;display:grid;place-items:center}
+.fit.no li::before{content:"✕";background:#ff5d5d}
+.fit.no li{color:#555}
+
+.rw{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+.rc{background:var(--lime);border-radius:18px;padding:8px;text-align:left;position:relative}
+.rc .tab{display:inline-block;font-size:13px;font-weight:900;color:var(--ink);padding:2px 10px}
+.rc .in{background:#fff;border-radius:12px;padding:18px}
+.rc h4{font-size:22px;font-weight:900;padding-bottom:10px;border-bottom:1px solid #e4e7ea;margin-bottom:10px}
+.rc p{font-size:16px;color:#3e464e}
+.rc p b{color:var(--ink)}
+.rc.dkc{background:var(--char2)}
+.rc.dkc .tab{color:var(--lime)}
+.rc .new{position:absolute;right:-6px;top:-10px;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;border:3px solid var(--lime)}
+
+.stack{max-width:460px;margin:24px auto 0;display:flex;flex-direction:column;gap:10px}
+.stack div{display:flex;align-items:center;gap:12px;border:1px solid #d6dade;border-radius:12px;padding:14px 16px;background:#fff;text-align:left;font-size:17px;font-weight:700}
+.stack div em{font-style:normal;font-size:24px}
+.stack div small{display:block;font-size:13px;font-weight:600;color:var(--sub)}
+.sum{max-width:460px;margin:18px auto 0;display:flex;justify-content:space-between;font-size:24px;font-weight:900;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.anchor{margin-top:28px}
+.anchor .old{font-size:18px;color:var(--sub)}
+.anchor .old s{color:#8b939a}
+.price{font-size:64px;font-weight:900;letter-spacing:-.04em;margin-top:6px}
+.price small{font-size:28px}
+
+.why{display:flex;flex-direction:column;gap:14px;margin-top:28px;text-align:left}
+.why div{background:#fff;border:1px solid #e1e4e7;border-radius:16px;padding:18px 18px 16px}
+.why i{display:inline-block;font-style:normal;background:var(--ink);color:var(--lime);font-size:12px;font-weight:900;border-radius:6px;padding:1px 9px;margin-bottom:8px}
+.why h4{font-size:20px;font-weight:900;letter-spacing:-.03em;margin-bottom:6px}
+.why p{font-size:16px;color:#3e464e}
+.why p b{background:var(--lime);color:var(--ink);padding:0 3px}
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;text-align:left}
+.vs2 .col{border-radius:14px;padding:14px 12px}
+.vs2 .o{background:#dfe3e6;color:#3a4148}
+.vs2 .m{background:var(--ink);color:#fff}
+.vs2 h4{font-size:16px;font-weight:900;padding-bottom:8px;border-bottom:1px solid rgba(128,128,128,.3);margin-bottom:4px}
+.vs2 .m h4{color:var(--lime)}
+.vs2 li{list-style:none;font-size:14px;padding:7px 0;border-bottom:1px solid rgba(128,128,128,.18)}
+
+.faq{text-align:left;max-width:520px;margin:24px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:18px 2px}
+.faq summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;color:#fff}
+.faq summary::before{content:"Q. ";color:var(--lime)}
+.faq p{margin-top:10px;color:#c6ccd2;font-size:16px}
+
+footer{background:#0e1013;color:#6c757d;font-size:12px;text-align:center;padding:32px 20px 110px}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(14,16,19,.94);border-top:1px solid #2c333a;z-index:9}
+.sticky a{display:block;max-width:440px;margin:0 auto;padding:15px;border-radius:12px;background:var(--lime);color:var(--ink);text-align:center;font-weight:900;font-size:17px;text-decoration:none}
+@media (max-width:420px){
+  section{padding:64px 16px}
+  h2{font-size:29px}.big{font-size:36px}.huge{font-size:50px}
+  .hero .glow{font-size:60px}.hero h1{font-size:25px}
+  .vs h3{font-size:28px}.vs .res{font-size:32px}
+  .price{font-size:52px}
+}
+</style>
+<script data-goatcounter="https://autori.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+
+<section class="hero">
+  <span class="ed">2027 사장님 에디션</span>
+  <h1>지점·거래처 엑셀<br>손으로 합치던 월요일의</h1>
+  <div class="glow">끝.</div>
+  <p class="sub">폴더에 넣어 두면 <b>합치고 · 검산하고 · 보고서까지</b></p>
+  <div class="shot"><img src="img/hero-inbox.png" alt="받는 폴더에 들어온 지점 엑셀 7개"></div>
+  <p class="cap">지점마다 이름도 모양도 다른 엑셀 7개 — 연습용 자료로 만든 실제 화면</p>
+  <a class="btn" href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-hero" target="_blank" rel="noopener">우리 엑셀 되는지 무료 확인<small>견본 보내면 2일 안에 "된다 / 안 된다" 답장</small></a>
+</section>
+
+<section class="dk2">
+  <span class="emoji">⚠️</span>
+  <p style="font-size:30px;font-weight:900;color:var(--lime)">잠깐!</p>
+  <h2 class="big" style="margin-top:14px">사장님,<br>엑셀 <span class="red">절대</span><br>배우지 마세요.</h2>
+  <p class="s">VLOOKUP, 피벗, 매크로…<br>사장님이 배울 일이 아닙니다.</p>
+  <p style="margin-top:22px;font-size:21px;font-weight:800">그 시간에 매장을 한 바퀴 더 도세요.<br><span class="lime">합치는 건 프로그램이 합니다.</span></p>
+</section>
+
+<section>
+  <span class="emoji">🤦</span>
+  <p style="font-size:18px;color:var(--sub);line-height:1.9">"지점에서 온 엑셀, 왜 다 모양이 달라…"<br>"매출액, 판매금액, 금액… 다 같은 칸이잖아"<br>"합쳤는데 계산기로 한 번 더 더해야 안심돼"</p>
+  <p style="font-size:18px;color:var(--sub);margin-top:6px">"이번 주엔 누가 아직 안 보냈더라…"</p>
+  <h2 style="margin-top:28px">매주 똑같은 일인데<br><span class="box">왜 매주 손으로</span><br>하고 계세요?</h2>
+</section>
+
+<section class="lt pp">
+  <span class="label">PRICE</span>
+  <h2>그렇다고<br><span class="mark">외주 개발로 맡기면?</span></h2>
+  <div class="stack">
+    <div><em>💼</em><span>맞춤 외주 개발 의뢰 예산<small>위시켓 · 크몽 엔터프라이즈 엑셀 자동화 의뢰, 2026-11 조사</small></span></div>
+  </div>
+  <div class="sum"><span>=</span><span>50만 ~ 1,800만 원</span></div>
+  <p style="font-size:20px;margin-top:36px">취합 하나만 딱,<br>검산까지 넣어서</p>
+  <p style="margin-top:20px"><span class="box">오토리 엑셀 자동 취합</span></p>
+  <div class="price">150,000<small>원</small></div>
+  <p style="font-weight:800">양식 1종 · 20곳 · 작업 5일 · 원격 설치 · 2주 병행 · 수정 2회</p>
+  <p class="s" style="font-size:15px">월 유지보수 50,000원 (선택) · 시범 고객 모집 중</p>
+</section>
+
+<section class="pp">
+  <span class="label">WHY</span>
+  <h2>그런데 왜<br><span class="mark">15만 원이면 될까요?</span></h2>
+  <p class="s">싸게 만든 게 아니라,<br><b style="color:var(--ink)">필요 없는 걸 안 만들어서</b>입니다.</p>
+  <div class="why">
+    <div><i>이유 1</i><h4>필요한 것만 드립니다</h4><p>사장님께 필요한 건 딱 세 가지입니다.<br><b>합치기 · 검산 · 안 낸 곳 표시.</b><br>화려한 대시보드, ERP 연결, 앱 화면, 회원 관리는 넣지 않습니다. 만들 것이 적으니 개발비가 들지 않습니다.</p></div>
+    <div><i>이유 2</i><h4>처음부터 새로 만들지 않습니다</h4><p>취합 프로그램은 <b>이미 만들어 시험까지 마쳤습니다.</b><br>사장님 일은 그 프로그램을 사장님 양식에 맞추는 것뿐이라, 매번 새로 개발하는 비용이 없습니다.</p></div>
+    <div><i>이유 3</i><h4>실제로 매주 쓰시게 하는 데 씁니다</h4><p>만들어 놓고 안 쓰는 프로그램이면 15만 원도 아깝습니다.<br>그래서 돈은 기능 개수가 아니라 <b>원격 설치 · 2주 병행 · 수정 2회</b>에 씁니다. 하시던 방식과 숫자가 맞을 때까지 같이 봅니다.</p></div>
+  </div>
+  <div class="vs2">
+    <div class="col o"><h4>맞춤 외주 개발</h4><ul><li>처음부터 새로 개발</li><li>기능이 늘수록 견적도 늘어남</li><li>무엇을 만들지 사장님이 정리해야 함</li></ul></div>
+    <div class="col m"><h4>오토리</h4><ul><li>만들어 둔 프로그램을 맞춤</li><li>취합·검산·미제출 3가지만</li><li>견본만 보내면 저희가 판단</li></ul></div>
+  </div>
+  <p style="margin-top:32px;font-size:22px;font-weight:900"><span class="box">필요한 것만, 실제로 쓰게.</span><br>그래서 이 가격이 됩니다.</p>
+  <a class="btn" href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-2" target="_blank" rel="noopener" style="background:var(--ink);color:var(--lime)">우리 엑셀 되는지 무료 확인<small>견본 보내면 2일 안에 답장</small></a>
+</section>
+
+<section class="lt pp">
+  <span class="label">MAKER STORY</span>
+  <h2 class="big lime">만든 사람</h2>
+  <div class="maker">
+    <h4>손연욱</h4>
+    <p class="role">오토리 대표 · 1인 AI 자동화 회사</p>
+    <ul>
+      <li>엑셀 자동 취합 프로그램 직접 개발</li>
+      <li>자동 시험 317개 · 가상 엑셀 2,000개 검증</li>
+      <li>데모 5종 공개 (발주서 · 견적서 · 정산 · 송장 · 독촉)</li>
+      <li>유튜브 @autori_ai</li>
+    </ul>
+  </div>
+  <div class="letter">
+    <p>안녕하세요, 오토리 손연욱입니다.</p>
+    <p>엑셀을 합치는 일은 어렵지 않습니다.<br>다만 <b>틀리면 안 되고, 매주 돌아옵니다.</b><br>그래서 결국 사장님 몫이 됩니다.</p>
+    <p>저는 기능을 많이 넣는 대신,<br><span class="mark"><b>사장님이 실제로 매주 쓰는 것 하나</b></span>만 제대로 만들기로 했습니다.<br>그래서 오토리는 취합 하나만 합니다.</p>
+  </div>
+</section>
+
+<section class="vs">
+  <p class="who">손으로: <span class="box g">파일 7개 × 열기·복사·붙여넣기</span></p>
+  <div class="vsx">VS</div>
+  <h3>오토리 세팅 후</h3>
+  <p style="margin-top:12px"><span class="box">받는 폴더에 넣기만</span></p>
+  <div class="res">21번 → 1번</div>
+  <p class="s" style="font-size:14px">손으로 = 파일 7개 × (열기 · 복사 · 붙여넣기) 3동작 = 21번. 오토리 = 폴더에 넣기 1번. 계산기 확인은 따로입니다.</p>
+</section>
+<section class="dk">
+  <span class="label">HOW IT WORKS</span>
+  <h2>버튼 하나 뒤에서<br><span class="lime">이렇게 돌아갑니다</span></h2>
+  <div class="steps">
+    <div class="step"><i>1단계</i>받는 폴더·취합 전용 Gmail에서 모으기</div><span class="arrow">▼</span>
+    <div class="step"><i>2단계</i>"매출액 = 판매금액 = Amount" 열 이름 맞추기</div><span class="arrow">▼</span>
+    <div class="step"><i>3단계</i>하나로 합치기</div><span class="arrow">▼</span>
+    <div class="step"><i>4단계</i>원본 합계와 대조 — 검산</div><span class="arrow">▼</span>
+    <div class="step" style="background:var(--lime);color:var(--ink);border-color:var(--lime)"><i style="background:var(--ink);color:var(--lime)">5단계</i>보고서 엑셀이 정한 요일에 메일로</div>
+  </div>
+</section>
+
+<section class="dk2">
+  <span class="emoji">🔒</span>
+  <h2><span class="box l">AI는 숫자를 만지지 않는다</span><br>그게 이 프로그램의<br><span class="lime" style="text-decoration:underline">핵심</span>입니다.</h2>
+  <div class="chk">
+    <div class="no">AI에게 계산까지 맡기면 → <b>숫자를 지어낼 수 있습니다</b></div>
+    <div class="yes">AI는 열 이름 고르기만, 계산은 코드가 → <b>같은 파일엔 늘 같은 결과</b></div>
+  </div>
+  <p class="s">모르는 열 이름은 지어내지 않고 여쭤봅니다.<br>자료는 사장님 PC 밖으로 나가지 않습니다.</p>
+</section>
+
+<section class="dk">
+  <p style="font-size:18px;color:#c6ccd2">이 프로그램은</p>
+  <h2 style="margin-top:6px">합치기와 <span class="lime">검산을</span><br><span class="lime">동시에</span> 해 드립니다.</h2>
+  <div class="cmp">
+    <div class="col me"><h4>직접 하면</h4><ul><li>파일 하나씩 열기</li><li>열 이름 눈으로 맞추기</li><li>복사·붙여넣기</li><li>계산기로 다시 더하기</li><li>안 낸 곳 메신저로 묻기</li><li>"이 숫자 어디서 왔지?"</li></ul></div>
+    <div class="col ai"><h4>⏰ 오토리가 하면</h4><ul><li>0번</li><li>자동</li><li>자동</li><li>검산 시트</li><li>미제출 목록</li><li>행 번호까지</li></ul></div>
+  </div>
+  <p style="margin-top:36px"><span class="box l" style="font-size:24px;font-weight:900">사장님이 할 일은 보고서 열기 1번</span></p>
+</section>
+
+<section class="pp">
+  <h2 class="big" style="text-align:left">1년이면<br><span class="lime">이만큼 차이납니다.</span></h2>
+  <div class="down">▼<br>▼</div>
+  <div class="year">
+    <div class="a"><h4>✦ 오토리 세팅 ✦</h4><div class="row"><div>사장님이 연 파일<b>0개</b></div><div>받은 보고서<b>52개</b></div><div>검산 표<b>52장</b></div></div></div>
+    <div class="b"><p style="font-weight:800;margin-bottom:8px">직접 수작업</p><div class="row"><div>연 파일<b>364개</b></div><div>복사·붙여넣기<b>1,092번</b></div></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--sub);margin-top:10px">매주 7곳 · 52주 기준 계산 (364 = 7×52, 1,092 = 364×3동작)</p>
+  <h2 style="text-align:left;margin-top:40px">같은 1년.<br><span class="lime">같은 월요일.</span></h2>
+  <p style="text-align:left;font-size:20px;margin-top:18px">자동으로 돌릴 수 있는 건<br>전부 자동으로 돌리고<br><span class="box">사장님은 장사에 집중하세요.</span></p>
+</section>
+
+<section class="dk">
+  <span class="emoji">🤔</span>
+  <p style="display:inline-block;background:#fff;color:var(--ink);border-radius:16px;padding:12px 18px;font-weight:700">자동으로 합치면<br>숫자가 틀릴까 걱정된다구요?</p>
+  <h2 style="margin-top:24px">합친 숫자만 주지 않습니다.<br><span class="lime">틀린 곳을 찾아내는</span><br>보고서까지 드립니다.</h2>
+  <div class="shot"><img src="img/report-summary.png" alt="보고서 요약 시트"></div>
+  <p class="cap">요약 시트 — 맨 위에 미제출 목록. 연습용 자료로 만든 실제 화면</p>
+  <div class="shot"><img src="img/report-sheets.png" alt="검산 시트"></div>
+  <p class="cap">검산 시트 — 원본 합계와 모은 합계를 파일마다 대조</p>
+</section>
+
+<section class="dk2">
+  <div class="down">▼<br>▼</div>
+  <h2 style="font-weight:500">그리고<br><span class="lime" style="font-weight:900">이만큼 돌려 봤습니다.</span></h2>
+  <div class="chk" style="max-width:460px">
+    <div class="yes">무작위 가상 엑셀 <b>2,000개</b> — 합계가 한 번도 다르지 않음</div>
+    <div class="yes">자동 시험 <b>317개</b> 통과</div>
+    <div class="yes">깨진 파일·빈 파일 <b>18종</b>에도 멈추지 않음</div>
+    <div class="yes">AI 점검 5회, 틀린 자동 반영 <b>0건</b></div>
+    <div class="yes">실제 Windows 11 PC <b>2대</b>에서 설치 → 메일 도착까지 확인</div>
+  </div>
+  <p style="font-size:12px;color:var(--gray);margin-top:16px">2026-11-23 기준, 가상 자료 시험입니다.</p>
+</section>
+
+<section class="dk">
+  <div class="bubbles"><span>저는 컴퓨터 잘 모르는데요.</span><span>영어 화면은 질색이에요.</span><span>직원한테 맡겼다가 틀린 적 있어요.</span></div>
+  <h2 class="big lime" style="margin-top:28px">네, 됩니다.</h2>
+  <p class="s">이런 사장님들을 위해 만들었습니다.</p>
+  <div class="cards">
+    <div class="pc"><span class="av">🧑‍🍳</span><h4>매장 3곳 사장님</h4><p>매주 월요일, 점장들이 보낸 매출 엑셀 3개.<br><b>양식이 점마다 조금씩 다름.</b></p></div>
+    <div class="pc"><span class="av">🚚</span><h4>거래처 12곳 도매 사장님</h4><p>거래처마다 다른 발주 엑셀.<br><b>누가 안 보냈는지 매번 전화로 확인.</b></p></div>
+    <div class="pc"><span class="av">🏪</span><h4>가맹점 관리 본사</h4><p>가맹점 20곳 정산 자료.<br><b>합친 숫자를 계산기로 다시 확인.</b></p></div>
+    <div class="pc"><span class="av">👵</span><h4>엑셀은 합계만 아는 대표님</h4><p>"함수는 모르는데…"<br><b>한글 화면, 버튼 하나. 설치는 원격으로 같이.</b></p></div>
+  </div>
+  <p class="s" style="margin-top:32px">특별한 사장님만 하는 게 아닙니다.</p>
+  <h2 style="margin-top:6px">폴더에 파일 넣을 줄 알면<br><span class="lime">누구나 됩니다.</span></h2>
+  <a class="btn" href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-3" target="_blank" rel="noopener">우리 가게도 되는지 무료 확인</a>
+</section>
+
+<section class="lt pp">
+  <div class="letter" style="margin-top:0">
+    <p>솔직하게 말하겠습니다.<br>"설치만 하면 알아서 다 되나요?"<br><b>아닙니다.</b></p>
+    <p>처음 보는 열 이름은 한 번 알려 주셔야 하고,<br>처음 2주는 하시던 방식과 나란히 비교합니다.</p>
+    <p>그 2주가 지나면,<br><span class="mark"><b>월요일 아침에 할 일은 보고서를 여는 것뿐입니다.</b></span></p>
+    <p>실제 과정은 이렇습니다.</p>
+  </div>
+</section>
+
+<section class="dk">
+  <div class="tl">
+    <div><b>Day 1~2</b>견본(개인정보 지운 것)을 보내 주시면 실제로 돌려 보고 "된다 / 안 된다"와 이유를 답합니다. 무료.</div>
+    <div><b>Day 3~7</b>사장님 양식에 맞춰 세팅(작업 기간 5일). 원격으로 함께 설치. 비밀번호는 묻지 않습니다.</div>
+    <div><b>Week 2~3</b>병행 운영. 보고서는 사장님만 받고, 하시던 방식과 나란히 비교. 수정 2회 포함.</div>
+    <div><b>그다음</b>취합 전용 Gmail 첨부를 자동으로 가져오게 켜고, 필요하면 직원·윗분께도 보고서가 가게 합니다.</div>
+  </div>
+  <p class="s" style="margin-top:28px">한 번 세팅한 취합은<br>그 뒤로 매주 같은 요일에 돌아갑니다.</p>
+  <p style="margin-top:20px"><span class="box l" style="font-weight:900">"아무것도 안 해도 되는 법"이 아니라<br>"매주 할 일을 1번으로 줄이는 법"</span></p>
+</section>
+
+<section>
+  <h2 style="text-align:left">이런 분께<br>추천합니다</h2>
+  <ul class="fit">
+    <li>지점·거래처·매장에서 엑셀을 매주(매달) 받는 사장님</li>
+    <li>받는 곳이 5곳 이상이고 양식이 조금씩 다른 곳</li>
+    <li>합친 숫자를 매번 다시 확인해야 마음이 놓이는 분</li>
+    <li>자동화는 하고 싶은데 코딩·영어 화면은 싫은 분</li>
+  </ul>
+  <h2 style="text-align:left;margin-top:48px;color:#8b939a">이런 분은<br>안 맞습니다</h2>
+  <ul class="fit no">
+    <li>파일이 2~3개뿐 — AI 채팅으로 직접 하시는 게 낫습니다</li>
+    <li>양식이 매번 완전히 바뀌는 곳</li>
+    <li>PDF·사진·HWP·암호 엑셀, Mac — 아직 못 합니다</li>
+    <li>PC를 꺼 두는 곳 — Windows PC가 켜져 있어야 돕니다</li>
+  </ul>
+  <p style="text-align:left;margin-top:32px;font-size:22px;font-weight:900"><span class="box">못 하는 것부터 말씀드렸습니다.</span><br>된다고 확인된 곳만 진행합니다.</p>
+</section>
+
+<section class="dk">
+  <span class="label">WHAT YOU GET</span>
+  <h2>이번에 맡기시면<br><span class="box l">전부 포함</span></h2>
+  <div class="rw">
+    <div class="rc"><span class="tab">포함 01</span><span class="new">무료</span><div class="in"><h4>"되는지" 무료 확인</h4><p>견본을 실제로 돌려 보고 <b>2일 안에</b> 된다/안 된다와 이유.</p></div></div>
+    <div class="rc"><span class="tab">포함 02</span><div class="in"><h4>엑셀 자동 취합 프로그램</h4><p>사장님 양식 1종, <b>20곳까지</b>. 한글 화면, 버튼 하나.</p></div></div>
+    <div class="rc"><span class="tab">포함 03</span><div class="in"><h4>원격 설치</h4><p>같이 화면 보며 설치. <b>비밀번호는 절대 묻지 않음.</b></p></div></div>
+    <div class="rc dkc"><span class="tab">포함 04</span><div class="in"><h4>보고서 6장 세트</h4><p>요약 · 지점별 · 확인필요 · <b>검산</b> · 통합데이터 · 매칭결과</p></div></div>
+    <div class="rc dkc"><span class="tab">포함 05</span><div class="in"><h4>2주 병행 운영 + 수정 2회</h4><p>하시던 방식과 나란히 비교하면서 <b>맞을 때까지</b>.</p></div></div>
+    <div class="rc dkc"><span class="tab">포함 06</span><div class="in"><h4>설치 가이드 · 사용 설명서</h4><p>직원이 바뀌어도 그대로 쓰도록.</p></div></div>
+  </div>
+</section>
+
+<section class="lt pp">
+  <span class="label">PRICE</span>
+  <h2>포함 01~06<br><span class="mark">전부 합쳐서</span></h2>
+  <div class="anchor">
+    <div class="price">150,000<small>원</small></div>
+    <p style="font-weight:800">양식 1종 · 20곳 · 작업 5일 · 원격 설치 · 2주 병행 · 수정 2회</p>
+    <p class="s" style="font-size:15px">월 유지보수 50,000원 (선택) · 시범 고객 모집 중</p>
+  </div>
+  <a class="btn" href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-price" target="_blank" rel="noopener" style="background:var(--ink);color:var(--lime)">먼저 무료로 확인하기</a>
+  <a class="btn" href="https://kmong.com/gig/839912" target="_blank" rel="noopener" data-goatcounter-click="kmong-buy" style="margin-top:12px;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:none">크몽에서 바로 구매</a>
+</section>
+
+<section class="dk2">
+  <p style="font-size:28px;font-weight:900"><span class="box" style="background:var(--red)">+ 끝이 아닙니다</span></p>
+  <h2 style="margin-top:22px">"우리 건 안 될 것 같은데…"<br><span class="lime">돈 내기 전에</span><br>먼저 돌려 봅니다.</h2>
+  <p class="s">양식 견본만 보내 주세요.<br>안 되면 안 된다고, <b style="color:#fff">이유까지</b> 말씀드립니다.<br>된다고 확인된 경우에만 진행합니다.</p>
+  <a class="btn" href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-5" target="_blank" rel="noopener">오픈채팅으로 견본 보내기</a>
+</section>
+
+<section class="dk">
+  <span class="label">FAQ</span>
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>엑셀을 하나도 몰라도 되나요?</summary><p>됩니다. 한글 화면에 버튼 하나이고, 설치는 원격으로 같이 합니다. 명령어를 칠 일은 없습니다.</p></details>
+    <details><summary>우리 매출 자료가 밖으로 나가나요?</summary><p>나가지 않습니다. 사장님 PC 안에서만 처리합니다. 오토리는 자료를 받아 둘 서버가 없습니다. AI를 켜면 열 제목과 값의 모양만 보내고, AI를 꺼도 핵심 기능은 동작합니다.</p></details>
+    <details><summary>AI가 숫자를 바꾸면 어떡하죠?</summary><p>바꾸지 않습니다. AI는 열 이름 고르기만 하고, 계산은 프로그램 코드가 합니다. 모르면 지어내지 않고 여쭤봅니다.</p></details>
+    <details><summary>회사 메일로도 되나요?</summary><p>지금은 Gmail만 됩니다. 취합 전용 Gmail을 하나 만들거나, 받는 폴더에 넣어 두시면 됩니다.</p></details>
+    <details><summary>Mac에서도 되나요?</summary><p>안 됩니다. Windows 전용이고, PC가 켜져 있어야 정한 시간에 돕니다.</p></details>
+    <details><summary>20곳보다 많으면요?</summary><p>견본을 보내 주시면 범위를 보고 따로 안내해 드립니다.</p></details>
+    <details><summary>비싸지 않나요?</summary><p>맞춤 외주 개발 의뢰는 50만 원부터 시작합니다(2026-11 조사). 오토리는 취합 한 가지만, 이미 만들어 둔 프로그램을 사장님 양식에 맞추기 때문에 이 가격이 가능합니다. 그래도 파일이 2~3개뿐이라면 맡기지 마세요. AI 채팅으로 충분합니다.</p></details>
+  </div>
+</section>
+
+<section>
+  <h2 class="big">안 맡기셔도<br>됩니다.</h2>
+  <p class="s" style="font-size:19px">AI 채팅은 무료고,<br>파일 몇 개는 혼자서도 합칠 수 있습니다.</p>
+  <p style="font-size:20px;margin-top:28px;font-weight:700">다만</p>
+  <p style="font-size:19px;margin-top:10px;line-height:1.9">"이번 주도 계산기 두드렸다."<br>"누가 안 보냈는지 또 물어봤다."<br>"이 숫자 맞나… 불안하다."</p>
+  <p style="font-size:20px;margin-top:20px">이런 월요일이라면,</p>
+  <h2 style="margin-top:28px"><span class="box">매주 21번 손으로</span><br>vs<br><span class="box l">한 번 세팅하고 매주 보고서</span></h2>
+  <p class="s">선택은 사장님 몫입니다.</p>
+  <a class="btn" href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-end" target="_blank" rel="noopener">우리 엑셀 되는지 무료 확인<small>견본 보내면 2일 안에 답장</small></a>
+</section>
+
+<footer>
+  상호 오토리 · 대표 손연욱 · 사업자등록번호 426-15-02975 · 업태 정보통신업 · 종목 응용소프트웨어 개발 및 공급업<br>
+  이메일 autori580@gmail.com · 전화·방문 상담은 하지 않습니다<br>
+    © 2026 오토리 (Autori)
+</footer>
+</div>
+<div class="sticky"><a href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-sticky" target="_blank" rel="noopener">무료로 확인하기 · 2일 안에 답장 →</a></div>
+</body>
+</html>
