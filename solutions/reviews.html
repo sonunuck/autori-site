@@ -15,6 +15,116 @@
   <link rel="icon" href="../assets/favicon.png?v=3" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3">
   <link rel="stylesheet" href="../styles.css">
+<!--#jsonld-->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://autori.kr/#org",
+   "name": "오토리",
+   "alternateName": "Autori",
+   "url": "https://autori.kr/",
+   "logo": "https://autori.kr/assets/logo/logo-lockup-white.png",
+   "email": "autori580@gmail.com",
+   "description": "매주 되풀이되는 사무 일을 프로그램이 대신하도록 만드는 1인 AI 자동화 회사",
+   "founder": {
+    "@type": "Person",
+    "name": "손연욱"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@autori_ai"
+   ]
+  },
+  {
+   "@type": "Service",
+   "name": "리뷰 분석 + 답글 초안",
+   "description": "스마트스토어·쿠팡 리뷰 파일을 리뷰별 답글 초안과 근거 리뷰 번호가 붙은 개선 보고서로 정리",
+   "url": "https://autori.kr/solutions/reviews.html",
+   "provider": {
+    "@id": "https://autori.kr/#org"
+   },
+   "areaServed": "KR",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "STANDARD",
+     "price": "29000",
+     "priceCurrency": "KRW"
+    },
+    {
+     "@type": "Offer",
+     "name": "DELUXE",
+     "price": "59000",
+     "priceCurrency": "KRW"
+    },
+    {
+     "@type": "Offer",
+     "name": "PREMIUM",
+     "price": "69000",
+     "priceCurrency": "KRW"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "url": "https://autori.kr/solutions/reviews.html",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "리뷰 파일은 어떻게 받나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "스마트스토어는 판매자센터 리뷰 관리 화면의 \"구매평 엑셀 다운로드\"로 받으실 수 있습니다. 쿠팡처럼 내려받기 어려운 곳은 리뷰 화면 내용을 복사해 메모장이나 엑셀에 붙여 보내셔도 됩니다. 화면 이름은 바뀔 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "어떤 파일이면 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "xlsx나 CSV면 됩니다. 리뷰 내용 칸만 있으면 되고, 별점·상품명·작성일이 있으면 더 자세히 볼 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AI가 쓴 답글을 그대로 올려도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "불만·급한 리뷰 답글은 납품 전에 사람이 모두 읽고 고칩니다. 그래도 올리시기 전에 한 번 읽어 보시길 권합니다. 환불·교환·보상처럼 판매자님이 정하실 일은 답글에서 약속하지 않습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "리뷰를 써 주는 서비스인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아닙니다. 이미 달린 리뷰를 정리할 뿐, 리뷰를 새로 쓰지 않습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "고객 정보가 어디로 가나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "분석에는 구글의 AI(Gemini)를 씁니다. 리뷰 내용, 별점, 상품명이 구글로 전송됩니다. 작성자 아이디는 AI에 보내지 않습니다. 이 점이 괜찮으신 경우에만 맡겨 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "매달 맡길 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "지금은 한 번씩만 맡으실 수 있습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!--/jsonld-->
 </head>
 <body>
 <!--#header:reviews-->
