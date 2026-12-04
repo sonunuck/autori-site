@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>엑셀 자동 취합 — 오토리</title>
-<meta name="description" content="지점·거래처 엑셀, 폴더에 넣어 두면 합치고 검산하고 보고서까지. 견본을 보내 주시면 되는지부터 무료로 확인합니다.">
+<title>지점·거래처 엑셀 자동 취합 프로그램 — 오토리</title>
+<meta name="description" content="지점·거래처에서 들어오는 엑셀 파일, 폴더에 넣어 두면 하나로 합치고 검산하고 지점별 보고서까지. 견본을 보내 주시면 되는지부터 무료로 확인합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오토리">
 <meta property="og:title" content="지점·거래처 엑셀 손으로 합치던 월요일의 끝 — 오토리">
@@ -17,6 +17,7 @@
 <link rel="canonical" href="https://autori.kr/excel/">
 <link rel="icon" href="/assets/favicon.png?v=3" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -52,7 +53,7 @@ p.s{font-size:18px;color:var(--sub);margin-top:16px}
 .down{font-size:26px;color:var(--lime);margin:18px 0;line-height:.6}
 .emoji{font-size:84px;line-height:1;margin-bottom:12px;display:block}
 .shot{margin:28px auto 0;border-radius:14px;overflow:hidden;border:1px solid #d9dcdf;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.shot img{display:block;width:100%}
+.shot img{display:block;width:100%;height:auto}
 .cap{font-size:13px;color:var(--gray);margin-top:8px}
 .btn{display:block;max-width:440px;margin:32px auto 0;padding:20px;border-radius:14px;background:var(--lime);color:var(--ink);font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 0 0 4px rgba(215,255,60,.25)}
 .btn small{display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:2px}
@@ -60,7 +61,7 @@ p.s{font-size:18px;color:var(--sub);margin-top:16px}
 .hero{background:radial-gradient(120% 70% at 50% 35%,#3c4a00 0%,#151a06 45%,#0b0d06 100%);color:#fff;padding:64px 20px 72px}
 .hero .ed{display:inline-block;border:1px solid var(--lime);color:var(--lime);font-weight:800;font-size:13px;border-radius:99px;padding:3px 14px;letter-spacing:.1em}
 .hero h1{font-size:30px;margin-top:18px}
-.hero .glow{font-size:76px;color:var(--lime);text-shadow:0 0 28px rgba(215,255,60,.75),0 0 4px #fff;margin:10px 0 4px;letter-spacing:-.06em}
+.hero .glow{display:block;font-size:76px;color:var(--lime);text-shadow:0 0 28px rgba(215,255,60,.75),0 0 4px #fff;margin:10px 0 4px;letter-spacing:-.06em}
 .hero .sub{font-size:19px;font-weight:700;margin-top:10px}
 .hero .sub b{color:var(--lime)}
 
@@ -170,7 +171,25 @@ p.s{font-size:18px;color:var(--sub);margin-top:16px}
 footer{background:#0e1013;color:#6c757d;font-size:12px;text-align:center;padding:32px 20px 110px}
 .sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(14,16,19,.94);border-top:1px solid #2c333a;z-index:9}
 .sticky a{display:block;max-width:440px;margin:0 auto;padding:15px;border-radius:12px;background:var(--lime);color:var(--ink);text-align:center;font-weight:900;font-size:17px;text-decoration:none}
+/* 상단 메뉴 (T1) */
+.topnav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#0b0d06;border-bottom:1px solid #22272d;z-index:8}
+.topnav .brand img{display:block;height:28px;width:auto}
+.topnav .links{display:flex;align-items:center;gap:4px}
+.topnav .links a{color:#c6ccd2;font-size:14px;font-weight:700;text-decoration:none;padding:8px 10px;border-radius:99px}
+.topnav .links a:hover,.topnav .links a:focus-visible{color:#fff;background:#22272d}
+.topnav .menu-btn{background:none;border:1px solid #3a424b;color:#fff;font:inherit;font-size:14px;font-weight:800;border-radius:99px;padding:7px 14px;cursor:pointer}
+.topnav .menu-btn[aria-expanded="true"]{border-color:var(--lime);color:var(--lime)}
+.topnav .panel{position:absolute;top:100%;left:0;right:0;background:#0e1013;border-bottom:1px solid #2c333a;padding:8px 18px 16px;text-align:left;box-shadow:0 16px 30px rgba(0,0,0,.4)}
+.topnav .panel[hidden]{display:none}
+.topnav .panel a{display:block;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:10px 4px;border-bottom:1px solid #22272d}
+.topnav .panel a.sub{padding-left:14px;font-weight:600;color:#c6ccd2}
+.topnav .panel a[aria-current]{color:var(--lime)}
+.topnav .panel p{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--gray);margin:14px 0 2px}
+.footlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-bottom:14px}
+.footlinks a{color:#9aa3ad;font-size:13px;text-decoration:none}
+.footlinks a:hover{color:#fff;text-decoration:underline}
 @media (max-width:420px){
+  .topnav .links{display:none}
   section{padding:64px 16px}
   h2{font-size:29px}.big{font-size:36px}.huge{font-size:50px}
   .hero .glow{font-size:60px}.hero h1{font-size:25px}
@@ -218,6 +237,23 @@ footer{background:#0e1013;color:#6c757d;font-size:12px;text-align:center;padding
      "priceCurrency": "KRW"
     }
    ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "오토리 엑셀 자동 취합",
+   "url": "https://autori.kr/excel/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Windows",
+   "description": "지점·거래처 엑셀을 사장님 PC에서 합치고 검산해 보고서로 만드는 설치형 Windows 프로그램. 원격 설치로 제공",
+   "publisher": {
+    "@id": "https://autori.kr/#org"
+   },
+   "inLanguage": "ko-KR",
+   "offers": {
+    "@type": "Offer",
+    "price": "150000",
+    "priceCurrency": "KRW"
+   }
   },
   {
    "@type": "FAQPage",
@@ -288,13 +324,31 @@ footer{background:#0e1013;color:#6c757d;font-size:12px;text-align:center;padding
 </head>
 <body>
 <div class="page">
+<nav class="topnav" aria-label="주 메뉴">
+  <a class="brand" href="/" aria-label="오토리 처음으로"><img src="/assets/logo/logo-lockup-white.png" alt="오토리" width="109" height="34"></a>
+  <div class="links"><a href="/">처음으로</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="xl-menu">메뉴</button>
+  <div class="panel" id="xl-menu" hidden>
+    <a href="/">처음으로</a>
+    <p>솔루션</p>
+    <a class="sub" href="/excel/" aria-current="page">엑셀 자동 취합</a>
+    <a class="sub" href="/solutions/reviews.html">리뷰 분석 + 답글 초안</a>
+    <p>데모 · 아직 팔지 않음</p>
+    <a class="sub" href="/solutions/purchase-orders.html">지점 발주서 취합</a>
+    <a class="sub" href="/solutions/form-fill.html">명단 → 견적서 일괄 작성</a>
+    <a class="sub" href="/solutions/seller-settlement.html">셀러 주문·정산 엑셀 취합</a>
+    <a class="sub" href="/solutions/orders-shipping.html">주문·송장 자동 정리</a>
+    <a class="sub" href="/solutions/reminders.html">미제출 확인 + 독촉 메일 초안</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+  </div>
+</nav>
 
 <section class="hero">
   <span class="ed">2027 사장님 에디션</span>
-  <h1>지점·거래처 엑셀<br>손으로 합치던 월요일의</h1>
-  <div class="glow">끝.</div>
+  <h1>지점·거래처 엑셀<br>손으로 합치던 월요일의 <span class="glow">끝.</span></h1>
   <p class="sub">폴더에 넣어 두면 <b>합치고 · 검산하고 · 보고서까지</b></p>
-  <div class="shot"><img src="img/hero-inbox.png" alt="받는 폴더에 들어온 지점 엑셀 7개"></div>
+  <div class="shot"><img src="img/hero-inbox.png" width="735" height="270" alt="받는 폴더에 들어온 지점 엑셀 7개"></div>
   <p class="cap">지점마다 이름도 모양도 다른 엑셀 7개 — 연습용 자료로 만든 실제 화면</p>
   <a class="btn" href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-hero" target="_blank" rel="noopener">우리 엑셀 되는지 무료 확인<small>견본 보내면 2일 안에 "된다 / 안 된다" 답장</small></a>
 </section>
@@ -303,7 +357,7 @@ footer{background:#0e1013;color:#6c757d;font-size:12px;text-align:center;padding
   <span class="emoji">⚠️</span>
   <p style="font-size:30px;font-weight:900;color:var(--lime)">잠깐!</p>
   <h2 class="big" style="margin-top:14px">사장님,<br>엑셀 <span class="red">절대</span><br>배우지 마세요.</h2>
-  <p class="s">VLOOKUP, 피벗, 매크로…<br>사장님이 배울 일이 아닙니다.</p>
+  <p class="s">VLOOKUP, 피벗, 파워쿼리, 매크로…<br>사장님이 배울 일이 아닙니다.</p>
   <p style="margin-top:22px;font-size:21px;font-weight:800">그 시간에 매장을 한 바퀴 더 도세요.<br><span class="lime">합치는 건 프로그램이 합니다.</span></p>
 </section>
 
@@ -360,7 +414,7 @@ footer{background:#0e1013;color:#6c757d;font-size:12px;text-align:center;padding
   </div>
   <div class="letter">
     <p>안녕하세요, 오토리 손연욱입니다.</p>
-    <p>엑셀을 합치는 일은 어렵지 않습니다.<br>다만 <b>틀리면 안 되고, 매주 돌아옵니다.</b><br>그래서 결국 사장님 몫이 됩니다.</p>
+    <p>엑셀 파일을 합치는 일은 어렵지 않습니다.<br>다만 <b>틀리면 안 되고, 매주 돌아옵니다.</b><br>그래서 결국 사장님 몫이 됩니다.</p>
     <p>저는 기능을 많이 넣는 대신,<br><span class="mark"><b>사장님이 실제로 매주 쓰는 것 하나</b></span>만 제대로 만들기로 했습니다.<br>그래서 오토리는 취합 하나만 합니다.</p>
   </div>
 </section>
@@ -421,9 +475,9 @@ footer{background:#0e1013;color:#6c757d;font-size:12px;text-align:center;padding
   <span class="emoji">🤔</span>
   <p style="display:inline-block;background:#fff;color:var(--ink);border-radius:16px;padding:12px 18px;font-weight:700">자동으로 합치면<br>숫자가 틀릴까 걱정된다구요?</p>
   <h2 style="margin-top:24px">합친 숫자만 주지 않습니다.<br><span class="lime">틀린 곳을 찾아내는</span><br>보고서까지 드립니다.</h2>
-  <div class="shot"><img src="img/report-summary.png" alt="보고서 요약 시트"></div>
+  <div class="shot"><img src="img/report-summary.png" width="808" height="539" loading="lazy" decoding="async" alt="보고서 요약 시트"></div>
   <p class="cap">요약 시트 — 맨 위에 미제출 목록. 연습용 자료로 만든 실제 화면</p>
-  <div class="shot"><img src="img/report-sheets.png" alt="검산 시트"></div>
+  <div class="shot"><img src="img/report-sheets.png" width="1029" height="515" loading="lazy" decoding="async" alt="검산 시트"></div>
   <p class="cap">검산 시트 — 원본 합계와 모은 합계를 파일마다 대조</p>
 </section>
 
@@ -551,11 +605,22 @@ footer{background:#0e1013;color:#6c757d;font-size:12px;text-align:center;padding
 </section>
 
 <footer>
+  <nav class="footlinks" aria-label="사이트 링크"><a href="/">처음으로</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/solutions/reviews.html">리뷰 분석 + 답글 초안</a><a href="mailto:autori580@gmail.com">이메일</a><a href="https://www.youtube.com/@sajangnote_official" target="_blank" rel="noopener">유튜브</a></nav>
   상호 오토리 · 대표 손연욱 · 사업자등록번호 426-15-02975 · 업태 정보통신업 · 종목 응용소프트웨어 개발 및 공급업<br>
   이메일 autori580@gmail.com · 전화·방문 상담은 하지 않습니다<br>
     © 2026 오토리 (Autori)
 </footer>
 </div>
 <div class="sticky"><a href="https://open.kakao.com/o/gR3ErhYi" data-goatcounter-click="kakao-sticky" target="_blank" rel="noopener">무료로 확인하기 · 2일 안에 답장 →</a></div>
+<script>
+(() => {
+  const btn = document.querySelector(".topnav .menu-btn"), panel = document.getElementById("xl-menu");
+  if (!btn || !panel) return;
+  const set = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "닫기" : "메뉴"; };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); set(panel.hidden); });
+  document.addEventListener("click", (e) => { if (!panel.hidden && !panel.contains(e.target)) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
+})();
+</script>
 </body>
 </html>
