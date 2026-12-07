@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견적서 일괄 작성 — 엑셀 명단 한 장으로 거래처별 견적서·PDF | 오토리</title>
+<meta name="description" content="거래처·품목·수량·단가를 적은 엑셀 명단 한 장으로, 쓰시던 견적서 양식을 거래처마다 채워 엑셀·PDF로 저장하는 Windows 프로그램. 되는지부터 무료로 확인합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오토리">
+<meta property="og:title" content="명단 한 장, 견적서 여러 장 — 오토리">
+<meta property="og:description" content="쓰시던 견적서 양식 그대로. 금액은 코드가 계산하고, 만든 파일을 다시 열어 합계를 맞춰 봅니다.">
+<meta property="og:url" content="https://autori.kr/quote/">
+<link rel="canonical" href="https://autori.kr/quote/">
+<link rel="icon" href="/assets/favicon.png?v=3" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!--
+  견적서 일괄 작성 랜딩 v0.2 (2026-12-08 공개판)
+  참고(구조만, 문장은 새로 씀): 참고자료.md
+  M = 「[AI 내 자산 관리 시스템] 원클릭 가계부」 투두투 1,583% (흰 바탕 + 파랑 + 검은 띠, 대부분의 장치)
+  S = 「[구글 스프레드시트] 생산성 15배! 자동화 대시보드」 텐덤 1,561% (BEFORE/AFTER, 반론 제목, Q&A)
+  각 블록 위 주석에 옮긴 장치 번호를 적음.
+  회사 원칙: 후기·실적·가짜 정가·한정 수량 없음. 시간 대신 횟수(계산식 공개). 가격 비움. 결제 안내 없음.
+  12/08 대표 지시: "아직·가상·수요 확인" 문구 뺌 → 견본 먼저 확인·안 되면 안 된다·2주 맞춤 조정을 약속으로. 예시 자료라는 건 캡션·바닥글에 짧게.
+-->
+<style>
+:root{
+  --ink:#111418; --blue:#2f6bff; --blue-d:#1f4fd1; --sky:#eaf1ff; --gray:#8a929b;
+  --paper:#fff; --paper2:#f4f6f9; --sub:#59626c; --red:#ff4a4a; --line:#e2e6eb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9ecf0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all;color:var(--ink)}
+.page{max-width:640px;margin:0 auto;background:var(--paper);overflow:hidden}
+section{padding:76px 24px;text-align:center}
+.bk{background:var(--ink);color:#fff}
+.lt{background:var(--paper2)}
+h1,h2,h3{font-weight:900;letter-spacing:-.04em;line-height:1.28}
+h2{font-size:32px}
+.big{font-size:42px}
+p.s{font-size:18px;color:var(--sub);margin-top:14px}
+.bk p.s{color:#b9c0c8}
+.bl{color:var(--blue)}
+.bk .bl{color:#7fa5ff}
+.red{color:var(--red)}
+.hl{background:var(--blue);color:#fff;padding:0 8px;border-radius:4px}
+.pill{display:inline-block;font-size:13px;font-weight:800;color:var(--blue);background:var(--sky);border-radius:99px;padding:5px 14px;margin-bottom:16px}
+.bk .pill{background:#1d2a47;color:#9db8ff}
+.shot{margin:26px auto 0;border-radius:14px;overflow:hidden;border:1px solid #d6dbe1;background:#fff;box-shadow:0 12px 30px rgba(17,20,24,.14)}
+.shot img{display:block;width:100%}
+.cap{font-size:13px;color:var(--gray);margin-top:8px}
+.btn{display:block;max-width:440px;margin:30px auto 0;padding:19px;border-radius:14px;background:var(--blue);color:#fff;font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px rgba(47,107,255,.35)}
+.btn small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
+.btn.w{background:#fff;color:var(--ink);box-shadow:none}
+.draft{background:var(--red);color:#fff;font-size:13px;text-align:center;padding:6px}
+
+/* HERO (M-1·2) */
+.hero{padding:56px 20px 68px}
+.hero .tag{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:4px 14px;transform:rotate(-3deg)}
+.hero h1{font-size:40px;margin-top:18px}
+.hero .sub{font-size:19px;font-weight:700;margin-top:12px;color:var(--sub)}
+.hero .sub b{color:var(--ink)}
+
+/* 문제 큰 숫자 (M-9) */
+.nums{display:flex;flex-direction:column;gap:22px;margin-top:30px}
+.nums div{font-size:16px;color:#b9c0c8}
+.nums b{display:block;font-size:58px;font-weight:900;color:var(--red);letter-spacing:-.04em;line-height:1.1}
+.nums b small{font-size:26px}
+.formula{font-size:12px;color:#7d858e;margin-top:18px}
+
+/* BEFORE / AFTER (S) */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;text-align:left}
+.ba .col{border-radius:16px;padding:16px 14px}
+.ba .b{background:#e3e7ec;color:#48505a}
+.ba .a{background:var(--blue);color:#fff}
+.ba h4{font-size:15px;font-weight:900;letter-spacing:.06em;margin-bottom:8px}
+.ba li{list-style:none;font-size:15px;padding:7px 0;border-top:1px solid rgba(128,128,128,.25)}
+
+/* Step 카드 (M-11) */
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(17,20,24,.05)}
+.step i{display:inline-block;font-style:normal;background:var(--blue);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:2px 12px}
+.step h4{font-size:21px;margin-top:8px}
+.step em{display:inline-block;margin-top:8px;font-style:normal;font-size:13px;color:var(--blue-d);background:var(--sky);border-radius:6px;padding:2px 8px}
+
+/* A + B + C (M-12) */
+.plus{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:26px}
+.plus span{display:block;width:100%;max-width:340px;background:var(--paper2);border-radius:12px;padding:14px;font-size:19px;font-weight:800}
+.plus span b{color:var(--blue)}
+.plus i{font-style:normal;color:var(--gray);font-weight:900}
+
+/* 화면 투어 띠 (M-13) */
+.band{background:var(--ink);color:#fff;text-align:left;padding:22px 22px 18px;margin:34px -24px 0}
+.band b{display:inline-block;font-size:12px;background:#1d2a47;color:#9db8ff;border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.band h3{font-size:24px}
+.band p{font-size:15px;color:#b9c0c8;margin-top:6px}
+
+/* 신경 쓰지 마세요 버튼 목록 (M-14) */
+.auto{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:26px auto 0}
+.auto div{background:var(--blue);color:#fff;border-radius:12px;padding:14px;font-size:18px;font-weight:800}
+.auto div small{display:block;font-size:13px;font-weight:500;opacity:.85}
+
+/* 쉬운 3단계 (M-15) */
+.easy{display:flex;flex-direction:column;gap:10px;margin-top:24px;text-align:left}
+.easy div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.easy div span{flex:none;font-size:28px}
+.easy div b{display:block;font-size:17px}
+.easy div small{font-size:14px;color:var(--sub)}
+
+/* 대상 카드 (S 누가) */
+.cards{display:flex;flex-direction:column;gap:14px;margin-top:28px;text-align:left}
+.pc{background:#fff;border:2px solid var(--blue);border-radius:16px;padding:18px 18px 16px;position:relative}
+.pc .av{position:absolute;right:14px;top:-16px;font-size:48px}
+.pc h4{font-size:20px;padding-right:56px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.pc p{font-size:16px;color:#3f4750}
+.pc p b{color:var(--blue-d)}
+.fit{max-width:460px;margin:22px auto 0;text-align:left}
+.fit li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px;display:flex;gap:10px}
+.fit li::before{content:"✔";flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;display:grid;place-items:center}
+.fit.no li::before{content:"✕";background:#ff6b6b}
+.fit.no li{color:#555}
+
+/* 구성 쌓기 (M-7·19) */
+.kit{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:26px}
+.kit div{width:100%;max-width:420px;background:#1b2027;border:1px solid #2d343d;border-radius:14px;padding:16px;text-align:left}
+.kit div b{display:block;font-size:18px;color:#fff}
+.kit div small{font-size:14px;color:#b9c0c8}
+.kit i{font-style:normal;color:#7fa5ff;font-weight:900;font-size:20px}
+.price{margin-top:28px;font-size:30px;font-weight:900}
+.price small{display:block;font-size:14px;font-weight:600;color:#b9c0c8;margin-top:4px}
+
+/* 약속 (M-18) */
+.prom{display:flex;flex-direction:column;gap:10px;max-width:440px;margin:24px auto 0}
+.prom div{background:var(--paper2);border-radius:12px;padding:14px 16px;font-size:16px;text-align:left}
+.prom div b{color:var(--blue-d)}
+
+/* FAQ (S Q&A) */
+.faq{text-align:left;max-width:520px;margin:22px auto 0}
+.faq details{border-bottom:1px solid #2d343d;padding:18px 2px}
+.faq summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;color:#fff}
+.faq summary::before{content:"Q. ";color:#7fa5ff}
+.faq p{margin-top:10px;color:#b9c0c8;font-size:16px}
+
+footer{background:var(--ink);color:#6c757d;font-size:12px;text-align:center;padding:30px 20px 110px}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);z-index:9}
+.sticky a{display:block;max-width:440px;margin:0 auto;padding:15px;border-radius:12px;background:var(--blue);color:#fff;text-align:center;font-weight:900;font-size:17px;text-decoration:none}
+@media (max-width:420px){
+  section{padding:62px 16px}
+  h2{font-size:27px}.big{font-size:34px}.hero h1{font-size:32px}
+  .nums b{font-size:48px}
+  .band{margin-left:-16px;margin-right:-16px}
+}
+</style>
+<!-- 방문·버튼 클릭 세기 (GoatCounter, 쿠키 없음). 클릭 이름은 ff- 로 시작 -->
+<script data-goatcounter="https://autori.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!--#jsonld-->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://autori.kr/#org",
+   "name": "오토리",
+   "alternateName": "Autori",
+   "url": "https://autori.kr/",
+   "logo": "https://autori.kr/assets/logo/logo-lockup-white.png",
+   "email": "autori580@gmail.com",
+   "description": "매주 되풀이되는 사무 일을 프로그램이 대신하도록 만드는 1인 AI 자동화 회사",
+   "founder": {
+    "@type": "Person",
+    "name": "손연욱"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@sajangnote_official"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "url": "https://autori.kr/quote/",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "엑셀 메일머지로도 되지 않나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "한 거래처에 품목이 여러 줄이면 메일머지로는 표를 채우기 어렵습니다. 이 프로그램은 품목 줄을 거래처별로 모아 한 장에 넣고, 합계 계산과 다시 확인까지 합니다. 단순한 이름표·편지라면 메일머지로 충분합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "회사 양식을 바꿔야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아닙니다. 양식 모양은 그대로 두고, 채울 칸에만 {{거래처}} 같은 표시를 넣습니다. 처음 한 번 함께 맞춥니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "금액이 틀리면 어떡하죠?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "금액은 코드가 계산하고, 저장한 파일을 다시 열어 읽은 합계가 계산한 합계와 같은지 검증표에 남깁니다. 단가가 비었거나 수량이 이상하면 그 거래처는 만들지 않고 목록으로 알려 드립니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "거래명세서·발주서 같은 다른 양식도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "엑셀 양식이라면 같은 방식으로 될 가능성이 큽니다. 다만 실제 양식으로 확인하기 전에는 된다고 말씀드리지 않습니다. 견본을 보내 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "만든 견적서를 메일로 보내 주나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "보내지 않습니다. 엑셀·PDF 파일까지 만들고, 보내기는 사장님이 직접 하십니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mac에서도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "안 됩니다. Windows 전용이고, PDF로 바꾸려면 PC에 엑셀이 설치되어 있어야 합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "얼마인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "양식 수와 칸 개수를 보고 견본 확인 후 안내합니다. 견본 확인은 무료이고, 안 되는 경우 진행하지 않습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!--/jsonld-->
+</head>
+<body>
+<div class="page">
+
+<!-- M-1·2: 실물 화면을 맨 위에 + 한 줄 콘셉트 -->
+<section class="hero">
+  <span class="tag">견적서 · 거래명세서 · 각종 양식</span>
+  <h1>명단 <span class="bl">한 장</span>,<br>견적서 <span class="hl">여러 장</span>.</h1>
+  <p class="sub">쓰시던 엑셀 양식 그대로 — <b>거래처마다 채우고 · 계산하고 · PDF까지</b></p>
+  <div class="shot"><img src="img/ff-quote.png" alt="데모 프로그램이 명단으로 채운 견적서 엑셀"></div>
+  <p class="cap">명단을 읽어 프로그램이 채운 견적서 — 실제 화면 (예시 자료)</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSduXvSUSdPK5t3Ko1x-pNXKf5U4ZYL5GSUSepUOddoSH3Oxcg/viewform" data-goatcounter-click="ff-hero" target="_blank" rel="noopener">우리 양식도 되는지 무료 확인<small>양식 견본을 보내 주시면 실제로 돌려 보고 답장</small></a>
+</section>
+
+<!-- M-9: 검은 배경 + 빨간 큰 숫자로 문제 찌르기 → 통계 대신 '횟수'(계산식 공개) -->
+<section class="bk">
+  <span class="pill">이번 달 견적서</span>
+  <h2>거래처 이름만 바꿔서<br>몇 번 복사하셨어요?</h2>
+  <div class="nums">
+    <div>거래처 30곳이면, 한 달에<b>30<small>장</small></b></div>
+    <div>장마다 손이 가는 동작<b>150<small>번</small></b></div>
+    <div>1년이면<b>1,800<small>번</small></b></div>
+  </div>
+  <p class="formula">계산: 한 장 = 양식 복사 · 거래처 바꾸기 · 품목 붙여넣기 · 합계 확인 · PDF 저장 5동작. 30곳 × 5 = 150, 150 × 12달 = 1,800. 시간은 재지 않았습니다.</p>
+  <p style="margin-top:30px;font-size:22px;font-weight:800">그런데 제일 무서운 건 횟수가 아니라<br><span class="red">다른 회사 금액이 들어간 견적서</span>입니다.</p>
+</section>
+
+<!-- M-10: "분명 ~하는데, 왜?" → "그래서 직접 만들었습니다" -->
+<section>
+  <p style="font-size:18px;color:var(--sub);line-height:1.9">"분명 확인했는데, 수신처가 지난 거래처 그대로…"<br>"부가세 칸만 계산기로 따로 두드려요"<br>"PDF로 하나씩 저장하다 보면 퇴근 시간"</p>
+  <p style="margin-top:26px;font-size:16px;color:var(--gray)">그래서</p>
+  <h2 style="margin-top:6px">오토리가<br><span class="bl">이 일만 하는 프로그램</span>을<br>만들었습니다.</h2>
+</section>
+
+<!-- S: BEFORE / AFTER 두 장 대비 -->
+<section class="lt">
+  <span class="pill">BEFORE / AFTER</span>
+  <h2>같은 30장,<br>하는 일이 이렇게 달라집니다</h2>
+  <div class="ba">
+    <div class="col b"><h4>BEFORE · 손으로</h4><ul><li>양식 파일 복사</li><li>거래처·담당자 고치기</li><li>품목 줄 붙여넣기</li><li>부가세·합계 계산기</li><li>PDF로 한 장씩 저장</li><li>× 30번</li></ul></div>
+    <div class="col a"><h4>AFTER · 명단 한 장</h4><ul><li>명단 엑셀에 적기</li><li>프로그램 실행 1번</li><li>거래처별 엑셀·PDF</li><li>금액은 코드가 계산</li><li>검증표 1장</li><li>확인 필요 목록</li></ul></div>
+  </div>
+  <p class="s" style="font-size:15px">명단은 지금 쓰시는 엑셀 그대로면 됩니다. 열 이름이 다르면 처음 한 번 맞춥니다.</p>
+</section>
+
+<!-- M-11: Step 1~4 카드 (단계 이름 + 나오는 파일 이름) -->
+<section>
+  <span class="pill">HOW IT WORKS</span>
+  <h2>실행 버튼 뒤에서<br><span class="bl">이 순서로 돌아갑니다</span></h2>
+  <div class="steps">
+    <div class="step"><i>Step 1</i><h4>명단 읽기</h4><p class="s" style="font-size:15px;margin-top:6px">한 거래처에 품목이 여러 줄이면 한 장에 모읍니다</p><em>견적명단_11월.xlsx</em></div>
+    <div class="step"><i>Step 2</i><h4>양식 빈칸 채우기</h4><p class="s" style="font-size:15px;margin-top:6px">양식 모양·글꼴·로고는 건드리지 않습니다</p><em>견적서_양식.xlsx 의 {{거래처}} 칸</em></div>
+    <div class="step"><i>Step 3</i><h4>금액 계산 · 엑셀과 PDF 저장</h4><p class="s" style="font-size:15px;margin-top:6px">공급가 · 부가세 10% · 합계를 코드가 계산</p><em>견적서_가람상사_20261123.xlsx / .pdf</em></div>
+    <div class="step"><i>Step 4</i><h4>다시 열어 합계 맞춰 보기</h4><p class="s" style="font-size:15px;margin-top:6px">만든 파일을 다시 읽은 합계 = 명단으로 계산한 합계</p><em>견적서_검증표_20261123.xlsx</em></div>
+  </div>
+</section>
+
+<!-- M-12: "이건 단순한 ~가 아닙니다" = A + B + C -->
+<section class="lt">
+  <h2>이건 단순한<br><span class="bl">'칸 채우기'</span>가 아닙니다</h2>
+  <div class="plus">
+    <span>양식에 <b>채우기</b></span><i>+</i>
+    <span>금액 <b>계산</b> (코드가)</span><i>+</i>
+    <span>만든 파일 <b>다시 확인</b></span>
+  </div>
+  <p style="margin-top:28px;font-size:20px;font-weight:800">AI는 숫자를 만지지 않습니다.<br><span class="bl">같은 명단이면 늘 같은 견적서.</span></p>
+  <p class="s" style="font-size:15px">단가가 비어 있으면 짐작해서 넣지 않고, 그 거래처는 만들지 않고 '확인 필요'로 남깁니다.</p>
+</section>
+
+<!-- M-13: "각 단계 화면을 보여 드릴게요" → 검은 띠 제목 + 실제 화면 반복 -->
+<section>
+  <h2>말로만 하지 않고<br><span class="bl">실제 화면</span>을 보여 드릴게요</h2>
+  <p class="s">그림으로 다시 그리지 않고, 프로그램이 만든 엑셀을 그대로 찍었습니다.</p>
+  <div class="band"><b>들어가는 것</b><h3>견적 명단 엑셀 한 장</h3><p>거래처 · 담당자 · 품목 · 수량 · 단가</p></div>
+  <div class="shot"><img src="img/ff-list.png" alt="견적 명단 엑셀"></div>
+  <p class="cap">견적명단_11월.xlsx — 라온테크 'USB-C 허브'는 단가를 일부러 비웠습니다</p>
+  <div class="band"><b>나오는 것 1</b><h3>거래처마다 견적서 엑셀 + PDF</h3><p>견적번호도 순서대로 붙습니다</p></div>
+  <div class="shot"><img src="img/ff-quote2.png" alt="나래물산 견적서"></div>
+  <p class="cap">견적서_나래물산 — 품목 3줄이 한 장에</p>
+  <div class="band"><b>나오는 것 2</b><h3>검증표 — 다시 열어 읽은 합계</h3><p>명단으로 계산한 합계와 파일에서 다시 읽은 합계를 나란히</p></div>
+  <div class="shot"><img src="img/ff-verify.png" alt="견적서 검증표"></div>
+  <p class="cap">4곳 모두 '일치'</p>
+  <div class="band"><b>나오는 것 3</b><h3>만들지 않은 거래처와 이유</h3><p>틀린 견적서를 내보내느니, 안 만들고 알려 줍니다</p></div>
+  <div class="shot"><img src="img/ff-issues.png" alt="확인 필요 시트"></div>
+  <p class="cap">라온테크 — 단가가 비어 만들지 않음</p>
+</section>
+
+<!-- M-14: "이런 건 신경 쓰지 마세요" + 자동으로 되는 것 버튼 목록 -->
+<section class="lt">
+  <h2>이런 건 이제<br><span class="bl">신경 쓰지 마세요</span></h2>
+  <div class="auto">
+    <div>부가세 · 합계 계산<small>공급가 × 10%, 원 미만 버림 — 규칙은 양식에 맞춰 정함</small></div>
+    <div>견적번호 붙이기<small>Q202611-001, 002 … 순서대로</small></div>
+    <div>파일 이름 짓기<small>견적서_거래처_날짜.xlsx</small></div>
+    <div>PDF로 저장<small>이 PC의 엑셀로 변환</small></div>
+    <div>빈 단가 · 0 수량 걸러 내기<small>그 거래처는 만들지 않고 목록으로</small></div>
+  </div>
+</section>
+
+<!-- M-15·16: "어려울 것 같다구요? 세팅 1번이면" + "몰라도 괜찮아요" (반론 처리) -->
+<section>
+  <span class="pill">어려울 것 같다구요?</span>
+  <h2>처음 <span class="bl">한 번만</span> 맞추면 됩니다</h2>
+  <div class="easy">
+    <div><span>📄</span><p><b>양식 견본 보내기</b><small>지금 쓰시는 견적서 엑셀 + 명단 견본 (개인정보 지운 것)</small></p></div>
+    <div><span>🛠️</span><p><b>빈칸 표시 맞추기</b><small>양식의 어느 칸에 무엇이 들어갈지 함께 정합니다</small></p></div>
+    <div><span>▶️</span><p><b>그다음부터는 실행 1번</b><small>명단을 고치고 실행하면 거래처별 파일이 나옵니다</small></p></div>
+  </div>
+  <p style="margin-top:28px;font-size:19px;font-weight:800">함수 · 매크로 몰라도 괜찮습니다.<br>설치는 원격으로 같이 합니다.</p>
+</section>
+
+<!-- S "누가 배워야 할까요?" → 후기 대신 대상 카드 -->
+<section class="lt">
+  <h2>이런 분들을<br><span class="bl">떠올리며 만들었습니다</span></h2>
+  <div class="cards">
+    <div class="pc"><span class="av">🧾</span><h4>매달 견적서 수십 장 내는 담당자</h4><p>같은 양식에 거래처만 바뀜.<br><b>복사하다 다른 회사 금액이 섞일까 불안.</b></p></div>
+    <div class="pc"><span class="av">🚚</span><h4>거래명세서 보내는 도매 사장님</h4><p>월말마다 거래처별 명세서.<br><b>부가세 칸을 계산기로 따로 확인.</b></p></div>
+    <div class="pc"><span class="av">🏢</span><h4>양식 문서를 손으로 채우는 사무실</h4><p>명단은 엑셀에 있는데 문서는 한 장씩.<br><b>PDF 저장까지 하면 하루가 감.</b></p></div>
+  </div>
+  <h2 style="text-align:left;margin-top:52px;font-size:26px">이런 분께 맞습니다</h2>
+  <ul class="fit">
+    <li>같은 엑셀 양식에 값만 바꿔 여러 장 만드는 곳</li>
+    <li>명단(거래처·품목·금액)이 이미 엑셀에 있는 곳</li>
+    <li>한 번에 10장 이상, 매달 반복하는 곳</li>
+  </ul>
+  <h2 style="text-align:left;margin-top:40px;font-size:26px;color:#8b939a">이런 분은 안 맞습니다</h2>
+  <ul class="fit no">
+    <li>한 달에 몇 장뿐 — 손으로 하시는 게 낫습니다</li>
+    <li>양식이 HWP · 워드 · 웹 화면 — 지금은 엑셀 양식만 확인했습니다</li>
+    <li>Mac — Windows 전용, PDF는 PC에 엑셀이 있어야 합니다</li>
+    <li>메일로 보내기까지 원하는 곳 — 보내기는 하지 않습니다(파일까지만)</li>
+  </ul>
+  <p style="text-align:left;margin-top:28px;font-size:20px;font-weight:900">못 하는 것부터 말씀드립니다.<br><span class="bl">되는지 확인된 곳만 진행합니다.</span></p>
+</section>
+
+<!-- M-7·19: 구성품을 + 로 쌓기 → 리워드 구성. 가격·한정 수량은 비움 -->
+<section class="bk">
+  <span class="pill">WHAT YOU GET</span>
+  <h2>맡기시면 받는 것</h2>
+  <div class="kit">
+    <div><b>"되는지" 무료 확인</b><small>양식·명단 견본으로 실제로 돌려 보고 된다/안 된다와 이유</small></div><i>+</i>
+    <div><b>견적서 일괄 작성 프로그램</b><small>사장님 양식 1종에 맞춤. 한글 화면, 실행 1번</small></div><i>+</i>
+    <div><b>검증표 · 확인 필요 목록</b><small>만든 파일을 다시 열어 합계 대조</small></div><i>+</i>
+    <div><b>원격 설치 · 사용 설명서</b><small>비밀번호는 묻지 않습니다</small></div><i>+</i>
+    <div><b>2주 맞춤 조정</b><small>쓰시다 불편한 점은 사장님 입맛대로 고칩니다</small></div>
+  </div>
+  <p class="price">가격은 견본 확인 후 안내<small>양식 수와 칸 개수를 보고 정합니다 · 견본 확인은 무료 · 충청권은 방문 세팅 가능(상담 후 추가)</small></p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSduXvSUSdPK5t3Ko1x-pNXKf5U4ZYL5GSUSepUOddoSH3Oxcg/viewform" data-goatcounter-click="ff-kit" target="_blank" rel="noopener">우리 양식도 되는지 무료 확인</a>
+</section>
+
+<!-- M-18: "만들고 끝이 아니라 피드백+개선" → 후기·카운터 대신 약속만 -->
+<section>
+  <h2>만들고 끝이 아니라<br><span class="bl">맞을 때까지</span></h2>
+  <div class="prom">
+    <div>설치 후 2주 동안 <b>하시던 방식과 나란히</b> 만들어 비교합니다</div>
+    <div>숫자가 하나라도 다르면 <b>어느 칸인지</b> 찾아 고칩니다</div>
+    <div>자료는 <b>사장님 PC 밖으로 나가지 않습니다</b> — 오토리는 받아 둘 서버가 없습니다</div>
+  </div>
+  <p class="s" style="font-size:14px">사장님 양식 견본으로 먼저 돌려 보고, 안 되는 건 안 된다고 먼저 말씀드립니다.</p>
+</section>
+
+<!-- S 마스터 Q&A → 반론마다 하나씩 -->
+<section class="bk">
+  <span class="pill">FAQ</span>
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>엑셀 메일머지로도 되지 않나요?</summary><p>한 거래처에 품목이 여러 줄이면 메일머지로는 표를 채우기 어렵습니다. 이 프로그램은 품목 줄을 거래처별로 모아 한 장에 넣고, 합계 계산과 다시 확인까지 합니다. 단순한 이름표·편지라면 메일머지로 충분합니다.</p></details>
+    <details><summary>회사 양식을 바꿔야 하나요?</summary><p>아닙니다. 양식 모양은 그대로 두고, 채울 칸에만 {{거래처}} 같은 표시를 넣습니다. 처음 한 번 함께 맞춥니다.</p></details>
+    <details><summary>금액이 틀리면 어떡하죠?</summary><p>금액은 코드가 계산하고, 저장한 파일을 다시 열어 읽은 합계가 계산한 합계와 같은지 검증표에 남깁니다. 단가가 비었거나 수량이 이상하면 그 거래처는 만들지 않고 목록으로 알려 드립니다.</p></details>
+    <details><summary>거래명세서·발주서 같은 다른 양식도 되나요?</summary><p>엑셀 양식이라면 같은 방식으로 될 가능성이 큽니다. 다만 실제 양식으로 확인하기 전에는 된다고 말씀드리지 않습니다. 견본을 보내 주세요.</p></details>
+    <details><summary>만든 견적서를 메일로 보내 주나요?</summary><p>보내지 않습니다. 엑셀·PDF 파일까지 만들고, 보내기는 사장님이 직접 하십니다.</p></details>
+    <details><summary>Mac에서도 되나요?</summary><p>안 됩니다. Windows 전용이고, PDF로 바꾸려면 PC에 엑셀이 설치되어 있어야 합니다.</p></details>
+    <details><summary>얼마인가요?</summary><p>양식 수와 칸 개수를 보고 견본 확인 후 안내합니다. 견본 확인은 무료이고, 안 되는 경우 진행하지 않습니다.</p></details>
+  </div>
+</section>
+
+<!-- 마무리 (엑셀 취합 랜딩과 같은 '안 맡기셔도 됩니다' 구조) -->
+<section>
+  <h2 class="big">안 맡기셔도<br>됩니다.</h2>
+  <p class="s" style="font-size:19px">한 달에 몇 장이면<br>복사해서 고치는 게 더 빠릅니다.</p>
+  <p style="font-size:20px;margin-top:26px;font-weight:700">다만</p>
+  <p style="font-size:19px;margin-top:10px;line-height:1.9">"이번 달도 30장 복사했다."<br>"부가세 칸 또 계산기로 확인했다."<br>"수신처 바꿨는지… 불안하다."</p>
+  <p style="font-size:20px;margin-top:20px">이런 월말이라면,</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSduXvSUSdPK5t3Ko1x-pNXKf5U4ZYL5GSUSepUOddoSH3Oxcg/viewform" data-goatcounter-click="ff-end" target="_blank" rel="noopener">우리 양식도 되는지 무료 확인<small>견본을 보내 주시면 실제로 돌려 보고 답장</small></a>
+</section>
+
+<footer>
+  상호 오토리 · 대표 손연욱 · 사업자등록번호 426-15-02975 · 업태 정보통신업 · 종목 응용소프트웨어 개발 및 공급업<br>
+  이메일 autori580@gmail.com · 방문 세팅은 충청권만 (상담 후)<br>
+  화면 속 회사·사람·금액은 예시 자료입니다<br>
+  © 2026 오토리 (Autori)
+</footer>
+</div>
+<div class="sticky"><a href="https://docs.google.com/forms/d/e/1FAIpQLSduXvSUSdPK5t3Ko1x-pNXKf5U4ZYL5GSUSepUOddoSH3Oxcg/viewform" data-goatcounter-click="ff-sticky" target="_blank" rel="noopener">우리 양식도 되는지 무료 확인 →</a></div>
+</body>
+</html>

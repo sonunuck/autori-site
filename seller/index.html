@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마켓 정산 대조 — 스마트스토어·쿠팡·자사몰 주문 vs 정산 | 오토리</title>
+<meta name="description" content="스마트스토어·쿠팡·자사몰 주문 엑셀과 정산 엑셀을 주문번호로 맞춰 보고, 안 맞는 줄만 맨 위에 보여 주는 Windows 프로그램. 견본으로 먼저 확인하고 맞춤 세팅합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오토리">
+<meta property="og:title" content="채널마다 다른 정산 엑셀, 안 맞는 줄만 — 오토리">
+<meta property="og:description" content="주문번호가 정확히 같을 때만 짝을 짓고, 정산이 빠졌거나 금액이 다른 주문만 골라 보여 줍니다.">
+<meta property="og:url" content="https://autori.kr/seller/">
+<link rel="canonical" href="https://autori.kr/seller/">
+<link rel="icon" href="/assets/favicon.png?v=3" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!--
+  셀러 주문·정산 랜딩 초안 v0.1 (2026-12-07) — 엑셀 취합 랜딩(랜딩_초안/index.html)과 같은 방식
+  참고: 참고자료.md
+    S = 신자동 「[3억 인증]스마트스토어,구매대행? 클릭 한번이면 됩니다」 32,774% (흐름·톤·청록색)
+    G = 금랜 「0원 시작 하루 30분 스마트스토어 월급 자동화」 66,619% (겸손 선언·하루 일과·두 셀러 VS·선택은 당신)
+  각 블록 위 주석에 어느 장치를 옮겼는지 적음. 문장은 새로 씀.
+  회사 원칙: 후기·매출 인증·정가·결과 약속 없음. 시간 대신 '횟수'. 실제 결과 화면·실제 시험 숫자만.
+  결제 안내 없음(통신판매업 미신고). 가격은 "견본 확인 후 안내".
+  12/08 대표 지시: "아직·가상·수요 확인·시범" 문구 뺌 → 견본 먼저 확인·안 되면 안 된다·2주 맞춤 조정을 약속으로.
+-->
+<style>
+:root{
+  --ink:#14201f; --deep:#0f2f2c; --deep2:#16403c; --line:#2b5a55;
+  --acc:#0f8a7e; --acc-d:#0b6d63; --mint:#5ef0d6; --acc-l:#e3f6f2;
+  --paper:#ffffff; --paper2:#f2f6f5; --text:#14201f; --sub:#58666a; --gray:#8a9799;
+  --red:#e5484d; --amber:#f5b53d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1514;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all;color:var(--text)}
+.page{max-width:640px;margin:0 auto;background:var(--paper);overflow:hidden}
+section{padding:80px 24px;text-align:center;position:relative}
+.dk{background:var(--deep);color:#fff}
+.dk2{background:var(--ink);color:#fff}
+.lt{background:var(--paper2)}
+h1,h2,h3{font-weight:900;letter-spacing:-.04em;line-height:1.25}
+h2{font-size:34px}
+.big{font-size:44px}
+.huge{font-size:96px;line-height:1;letter-spacing:-.06em}
+p.s{font-size:18px;color:var(--sub);margin-top:16px}
+.dk p.s,.dk2 p.s{color:#bfd2cf}
+.acc{color:var(--acc)}
+.dk .acc,.dk2 .acc{color:var(--mint)}
+.red{color:var(--red)}
+.box{display:inline-block;background:var(--acc);color:#fff;padding:2px 12px;margin:2px 0}
+.box.dkb{background:var(--ink)}
+.box.m{background:var(--mint);color:var(--ink)}
+.mark{background:linear-gradient(transparent 58%,#bdeee5 58%)}
+.label{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:4px 14px;margin-bottom:18px}
+.dk .label,.dk2 .label{color:var(--mint);border-color:var(--mint)}
+.emoji{font-size:80px;line-height:1;margin-bottom:12px;display:block}
+.shot{margin:28px auto 0;border-radius:14px;overflow:hidden;border:1px solid #d3dedc;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.shot img{display:block;width:100%}
+.shot.sm{max-width:380px}
+.cap{font-size:13px;color:var(--gray);margin-top:8px}
+.btn{display:block;max-width:440px;margin:32px auto 0;padding:20px;border-radius:14px;background:var(--acc);color:#fff;font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px rgba(15,138,126,.35)}
+.dk .btn,.dk2 .btn{background:var(--mint);color:var(--ink);box-shadow:0 0 0 4px rgba(94,240,214,.2)}
+.btn small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:2px}
+.tag{display:inline-block;background:var(--amber);color:var(--ink);font-size:12px;font-weight:900;border-radius:6px;padding:2px 10px}
+
+/* HERO (S 0~1: 흰 바탕 + 큰 청록 글씨 + 와디즈 단독 표시 자리 → 수요 확인 표시) */
+.hero{background:linear-gradient(180deg,#ffffff 0%,#e9f7f4 100%);padding:56px 20px 64px}
+.hero .ed{display:inline-block;border:1px solid var(--acc);color:var(--acc);font-weight:800;font-size:13px;border-radius:99px;padding:3px 14px;letter-spacing:.06em}
+.hero h1{font-size:28px;margin-top:18px;color:var(--ink)}
+.hero .glow{font-size:68px;color:var(--acc);margin:8px 0 2px;letter-spacing:-.06em;font-weight:900;line-height:1.1}
+.hero .sub{font-size:19px;font-weight:700;margin-top:12px}
+.hero .sub b{color:var(--acc)}
+
+/* 말풍선 (S 47~49, G 고객 문의 인용) */
+.bubbles{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.bubbles span{align-self:flex-start;background:#e9efee;color:#33403f;border-radius:16px 16px 16px 4px;padding:10px 16px;font-size:16px;text-align:left}
+.bubbles span:nth-child(even){align-self:flex-end;border-radius:16px 16px 4px 16px;background:#d9f2ed}
+.q{background:#fff;color:var(--ink);border-radius:18px;padding:18px 20px;font-size:19px;font-weight:800;margin-top:24px;text-align:left;position:relative}
+.q::before{content:"“";position:absolute;left:12px;top:-18px;font-size:60px;color:var(--mint);font-family:Georgia,serif}
+
+/* 하루 일과 (G) */
+.routine{max-width:440px;margin:28px auto 0;text-align:left;counter-reset:r}
+.routine li{list-style:none;counter-increment:r;padding:12px 0 12px 44px;border-bottom:1px dashed #c9d6d4;font-size:17px;position:relative}
+.routine li::before{content:counter(r);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
+.routine li.loop::before{content:"↻";background:var(--red)}
+
+/* POINT 카드 (S 22~31) */
+.point{margin-top:56px}
+.point:first-of-type{margin-top:28px}
+.point .pn{display:inline-block;background:var(--acc);color:#fff;font-weight:900;font-size:14px;border-radius:6px;padding:3px 14px;letter-spacing:.06em}
+.point h3{font-size:26px;margin-top:12px}
+.point p{font-size:17px;color:var(--sub);margin-top:8px}
+.trio{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;margin-top:20px;align-items:start}
+.trio .shot{margin:0;border-radius:10px}
+.trio .cap{grid-column:1/-1}
+
+/* STEP + 계산 (S 41~46, G 숫자 번역) */
+.stepx{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:28px auto 0;text-align:left}
+.stepx div{border:2px solid var(--acc);border-radius:14px;padding:14px 16px;font-size:17px;font-weight:700;background:#fff}
+.stepx i{font-style:normal;display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:900;border-radius:5px;padding:1px 8px;margin-right:8px}
+.calc{max-width:420px;margin:28px auto 0;background:var(--ink);color:#fff;border-radius:16px;padding:20px;text-align:left;font-size:17px}
+.calc .r{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #2c3b39}
+.calc .r b{font-variant-numeric:tabular-nums}
+.calc .t{color:var(--mint);font-weight:900}
+.calc .bad{color:#ff8f8f;font-weight:900;border-bottom:none}
+
+/* 시험 체크 (S 34~38 인증 → 시험 결과) */
+.chk{max-width:460px;margin:28px auto 0;display:flex;flex-direction:column;gap:12px;text-align:left}
+.chk div{background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;font-size:17px}
+.chk div b{background:#bdeee5;padding:0 4px}
+.chk .yes::before{content:"✅ "}
+.chk .no{color:#5f6b6d}
+.chk .no::before{content:"☑ ";color:#9aa3ad;font-weight:900}
+
+/* 편지 (G 겸손 선언) */
+.letter{font-size:17px;line-height:1.85;color:#26302f;text-align:left}
+.letter p{margin-bottom:18px}
+.letter b{font-weight:800}
+
+/* 두 셀러 VS (G) + 비교표 (S 60) */
+.cmp{display:grid;grid-template-columns:1fr 1.1fr;gap:12px;margin-top:32px;align-items:stretch}
+.cmp .col{border-radius:16px;padding:18px 10px}
+.cmp .me{background:#d4dddb;color:#36423f}
+.cmp .ai{background:var(--mint);color:var(--ink);border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(-10px)}
+.cmp h4{font-size:18px;font-weight:900;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.15);margin-bottom:6px}
+.cmp li{list-style:none;padding:10px 0;font-size:16px;border-bottom:1px solid rgba(0,0,0,.08)}
+.cmp .ai li{font-size:18px;font-weight:900}
+
+/* HOW (S 53~58) */
+.steps{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:36px}
+.step{width:100%;max-width:420px;background:var(--deep2);border:1px solid var(--line);border-radius:14px;padding:16px;color:#fff;font-size:18px;font-weight:700;position:relative}
+.step i{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-style:normal;background:var(--mint);color:var(--ink);font-size:12px;font-weight:900;border-radius:6px;padding:1px 10px}
+.arrow{color:#6f8f8a;font-size:14px}
+
+/* 보고서 목록 (S 65~67 커리큘럼 전체 공개) */
+.toc{max-width:460px;margin:28px auto 0;text-align:left;border:2px solid var(--acc);border-radius:16px;overflow:hidden}
+.toc div{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid #d7e6e3;font-size:16px;background:#fff}
+.toc div:last-child{border-bottom:none}
+.toc b{flex:none;width:86px;color:var(--acc)}
+
+/* 대상 카드 (후기 대신) */
+.cards{display:flex;flex-direction:column;gap:16px;margin-top:32px;text-align:left}
+.pc{background:#fff;color:var(--ink);border:3px solid var(--mint);border-radius:18px;padding:20px;position:relative}
+.pc h4{font-size:21px;font-weight:900;padding-bottom:10px;border-bottom:1px solid #e1e8e7;margin-bottom:10px;padding-right:66px}
+.pc .av{position:absolute;right:16px;top:-14px;font-size:54px;line-height:1}
+.pc p{font-size:16px;color:#3c4847}
+.pc p b{background:#bdeee5;padding:0 3px}
+
+/* 추천/비추천 */
+.fit{max-width:470px;margin:24px auto 0;text-align:left}
+.fit li{list-style:none;padding:12px 0;border-bottom:1px solid #e0e6e5;font-size:17px;display:flex;gap:10px}
+.fit li::before{content:"✔";flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;display:grid;place-items:center}
+.fit.no li::before{content:"✕";background:var(--red)}
+.fit.no li{color:#555}
+
+/* 구성 카드 (S 69~73 패키지 카드 — 할인율 배지 대신 '계획' 표시) */
+.rw{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.rc{background:var(--deep2);border:1px solid var(--line);border-radius:18px;padding:8px;text-align:left;position:relative}
+.rc .tab{display:inline-block;font-size:13px;font-weight:900;color:var(--mint);padding:2px 10px}
+.rc .in{background:#fff;border-radius:12px;padding:18px}
+.rc h4{font-size:21px;font-weight:900;padding-bottom:10px;border-bottom:1px solid #e1e8e7;margin-bottom:10px;color:var(--ink)}
+.rc p{font-size:16px;color:#3c4847}
+.rc p b{color:var(--ink)}
+.rc .new{position:absolute;right:-6px;top:-10px;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--ink);font-size:12px;font-weight:900;display:grid;place-items:center;border:3px solid var(--deep)}
+
+/* 메이커 (S 79) */
+.maker{background:#fff;border:1px solid #dbe5e3;border-radius:18px;padding:24px;margin-top:24px;text-align:left}
+.maker h4{text-align:center;font-size:22px}
+.maker .role{text-align:center;color:var(--sub);font-size:14px;margin-bottom:14px}
+.maker li{list-style:none;font-size:15px;color:#3c4847;padding:3px 0}
+.maker li::before{content:"· "}
+
+/* FAQ (S 83) */
+.faq{text-align:left;max-width:520px;margin:24px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:18px 2px}
+.faq summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;color:#fff}
+.faq summary::before{content:"Q. ";color:var(--mint)}
+.faq p{margin-top:10px;color:#bfd2cf;font-size:16px}
+
+footer{background:#0b1514;color:#6c7a78;font-size:12px;text-align:center;padding:32px 20px 110px}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,21,20,.94);border-top:1px solid #1f3532;z-index:9}
+.sticky a{display:block;max-width:440px;margin:0 auto;padding:15px;border-radius:12px;background:var(--mint);color:var(--ink);text-align:center;font-weight:900;font-size:17px;text-decoration:none}
+@media (max-width:420px){
+  section{padding:64px 16px}
+  h2{font-size:28px}.big{font-size:36px}.huge{font-size:76px}
+  .hero .glow{font-size:54px}.hero h1{font-size:24px}
+  .trio{grid-template-columns:1fr 1fr}.trio .shot:first-child{grid-column:1/-1}
+}
+</style>
+<!-- 방문·버튼 클릭 세기 (GoatCounter, 쿠키 없음). 클릭 이름은 ss- 로 시작 -->
+<script data-goatcounter="https://autori.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!--#jsonld-->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://autori.kr/#org",
+   "name": "오토리",
+   "alternateName": "Autori",
+   "url": "https://autori.kr/",
+   "logo": "https://autori.kr/assets/logo/logo-lockup-white.png",
+   "email": "autori580@gmail.com",
+   "description": "매주 되풀이되는 사무 일을 프로그램이 대신하도록 만드는 1인 AI 자동화 회사",
+   "founder": {
+    "@type": "Person",
+    "name": "손연욱"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@sajangnote_official"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "url": "https://autori.kr/seller/",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "우리 마켓 정산 파일도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "마켓마다, 셀러마다 정산 파일이 조금씩 달라서 견본으로 먼저 확인합니다. 개인정보를 지운 견본을 보내 주시면 실제로 돌려 보고 된다/안 된다와 이유를 답장합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "마켓에 로그인해서 파일을 가져오나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. 셀러님이 내려받은 엑셀을 폴더에 넣는 데까지입니다. 마켓 아이디·비밀번호는 묻지 않습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "정산 자료가 밖으로 나가나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "나가지 않습니다. 셀러님 PC 안에서만 계산하고, AI도 쓰지 않습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "수수료율이 채널마다 다른데요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "프로그램은 수수료율을 짐작하지 않습니다. 정산 파일에 적힌 수수료를 그대로 쓰고, 일치한 건으로 실제 수수료율을 계산해 요약에 보여 줍니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "정산이 주문보다 늦게 들어오면요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "그 주문은 '정산 없음'으로 나오고 \"아직 정산 전인지 확인\"이라고 적힙니다. 채널별 정산 주기에 맞춰 나누는 것은 실제 파일을 보고 정합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "반품·부분 정산은요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "같은 주문번호의 정산 줄이 여러 개면 합쳐서 비교하고, 합쳤다는 메모를 남깁니다. 합이 안 맞으면 '금액 다름'으로 표시합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "가격은 얼마인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "채널 수와 정산 양식을 보고 견본 확인 후 안내합니다. 견본 확인은 무료이고, 안 되는 경우 진행하지 않습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!--/jsonld-->
+</head>
+<body>
+<div class="page">
+
+<!-- S-0·1 히어로: 큰 청록 결과 한 줄 + "와디즈 단독" 자리 → "수요 확인 중" (인물·실적 숫자 대신 실제 결과 화면) -->
+<section class="hero">
+  <span class="ed">마켓 셀러 에디션</span>
+  <h1>스마트스토어 · 쿠팡 · 자사몰<br>정산 엑셀, 주문이랑 맞춰 볼 때</h1>
+  <div class="glow">안 맞는 줄만.</div>
+  <p class="sub">주문번호로 짝을 지어 <b>빠진 정산 · 다른 금액</b>만 맨 위에</p>
+  <div class="shot"><img src="img/check.png" alt="확인 필요 4건 시트: 금액 다름 2건, 정산 없음 1건, 정산에만 있음 1건"></div>
+  <p class="cap">「확인 필요」 시트 — 프로그램이 실제로 만든 엑셀 화면 (예시 자료)</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe1F0meg_HJzowuGG8k86iFi5CGPJ3D36NrUJx7WpP6KbJEBw/viewform" data-goatcounter-click="ss-hero" target="_blank" rel="noopener">우리 정산 파일도 되는지 확인 신청<small>견본으로 되는지부터 먼저 봅니다 · 확인은 무료</small></a>
+</section>
+
+<!-- S-2~4 "쉿! 소문내지 말아주세요" 비밀 후킹 → 찌르는 질문 후킹 -->
+<section class="dk2">
+  <span class="emoji">🤫</span>
+  <p style="font-size:26px;font-weight:900;color:var(--mint)">셀러님, 솔직히</p>
+  <h2 class="big" style="margin-top:12px">정산 메일,<br><span class="red">합계만</span> 보고<br>넘기시죠?</h2>
+  <p class="s">주문 하나가 빠져도, 2,000원이 덜 들어와도<br>합계만 봐서는 티가 나지 않습니다.</p>
+</section>
+
+<!-- S-5~7 거대한 숫자 한 단어 → "클릭 한 번으로" (우리 숫자 = 실제로 세는 횟수) -->
+<section>
+  <p style="font-size:20px;font-weight:800;color:var(--sub)">주문 줄 25개를 손으로 맞춰 보면</p>
+  <div class="huge acc" style="margin-top:12px">25번</div>
+  <p style="font-size:20px;font-weight:800;margin-top:10px">정산 파일에서 주문번호 찾기</p>
+  <p style="font-size:22px;font-weight:900;margin-top:36px">프로그램에 넣으면<br><span class="box">찾기 0번 · 볼 것은 4줄</span></p>
+  <p class="cap" style="margin-top:14px">예시 기준: 4개 채널 주문 25줄, 그중 문제 있는 줄 4개.</p>
+</section>
+
+<!-- S-11~17 반응·후기 캡처를 문제 제기 앞에 → 후기 대신 실제 결과 화면을 앞에 -->
+<section class="lt">
+  <span class="label">RESULT FIRST</span>
+  <h2>후기 대신,<br><span class="mark">결과 화면부터</span> 보여 드립니다.</h2>
+  <div class="shot"><img src="img/summary.png" alt="요약 시트: 채널별 주문 줄·주문 금액·정산 금액·일치·확인 필요·수수료율"></div>
+  <p class="cap">「요약」 시트 — 맨 위에 확인 필요 건수, 아래에 채널별 표</p>
+  <p class="s">지어낸 후기 대신,<br>프로그램이 만든 화면을 그대로 보여 드립니다.</p>
+</section>
+
+<!-- S-47~49 걱정 말풍선 + G 고객 문의 인용 → 답 -->
+<section class="dk">
+  <div class="bubbles">
+    <span>"스마트스토어는 상품주문번호, 쿠팡은 주문번호…"</span>
+    <span>"정산예정금액, 지급액, 입금예정액… 다 같은 칸인데"</span>
+    <span>"수수료는 채널마다 다르고"</span>
+    <span>"반품 들어간 주는 숫자가 또 안 맞아"</span>
+  </div>
+  <div class="q">정산이 주문보다 적은 건 알겠는데,<br>어느 주문인지 모르겠어요.</div>
+  <h2 style="margin-top:36px">그 "어느 주문"을<br><span class="acc">줄 단위로</span> 찾는 프로그램입니다.</h2>
+</section>
+
+<!-- G 하루 일과 묘사 ("매일 엑셀로 주문·송장만") → 정산 확인 일과 -->
+<section>
+  <span class="label">ROUTINE</span>
+  <h2>정산 확인,<br>보통 이렇게 하시죠.</h2>
+  <ol class="routine">
+    <li>채널마다 정산 엑셀 내려받기</li>
+    <li>같은 기간 주문 엑셀도 열기</li>
+    <li>주문번호 복사 → 정산 파일에서 Ctrl+F</li>
+    <li>결제금액 − 수수료 = 정산금액? 계산기</li>
+    <li class="loop"><b>주문 줄 수만큼 3~4번 반복</b></li>
+  </ol>
+  <h2 style="margin-top:40px">채널이 늘수록,<br><span class="box">이 반복도 늘어납니다.</span></h2>
+</section>
+
+<!-- S-18~21 "돈 됩니다. 하지만 중요한 건 시스템을 소유하는 것" → "전부 프로그램이 해 주거든요" (재정의 한 줄) -->
+<section class="dk2">
+  <p style="font-size:20px;color:#bfd2cf">파는 건</p>
+  <h2 style="margin-top:4px">셀러님 몫.</h2>
+  <p style="font-size:20px;color:#bfd2cf;margin-top:28px">맞춰 보는 건</p>
+  <h2 class="big acc" style="margin-top:4px">프로그램 몫.</h2>
+  <p class="s">셀러님은 프로그램이 골라 낸 줄만 보시면 됩니다.</p>
+</section>
+
+<!-- S-22~31 POINT 01·02·03 번호 카드 + 실제 화면 -->
+<section>
+  <span class="label">3 POINTS</span>
+  <h2>무엇을 하는지<br><span class="acc">세 가지만</span></h2>
+
+  <div class="point">
+    <span class="pn">POINT 01</span>
+    <h3>채널마다 다른 엑셀, 그대로 넣기</h3>
+    <p>열 이름이 달라도 같은 칸끼리 맞춥니다.<br>주문번호는 글자로 읽어서 앞자리가 깨지지 않게 합니다.</p>
+    <div class="trio">
+      <div class="shot"><img src="img/in-coupang.png" alt="쿠팡형 주문목록 엑셀"></div>
+      <div class="shot"><img src="img/in-smartstore.png" alt="스마트스토어형 정산내역 엑셀"></div>
+      <div class="shot"><img src="img/in-own.png" alt="자사몰 PG 정산 엑셀"></div>
+      <p class="cap">넣는 파일 예 — 셀러님 마켓 양식은 견본으로 먼저 맞춰 봅니다.</p>
+    </div>
+  </div>
+
+  <div class="point">
+    <span class="pn">POINT 02</span>
+    <h3>주문번호가 정확히 같을 때만 짝</h3>
+    <p>비슷한 번호를 짐작해서 붙이지 않습니다.<br>한 주문이 정산 여러 줄로 나뉘면 합쳐서 보고, 합쳤다고 적어 둡니다.</p>
+    <div class="shot"><img src="img/match.png" alt="정산 대조 시트: 주문 한 건씩 일치·금액 다름·정산 없음"></div>
+    <p class="cap">「정산 대조」 시트 — 주문 한 건마다 주문 금액 · 수수료 · 정산 금액 · 차이</p>
+  </div>
+
+  <div class="point">
+    <span class="pn">POINT 03</span>
+    <h3>안 맞는 줄만 맨 위로</h3>
+    <p>정산 없음 · 금액 다름 · 정산에만 있음.<br>줄마다 "무엇을 확인할지"와 원본 파일·행 번호가 붙습니다.</p>
+  </div>
+</section>
+
+<!-- S-41~46 "원리는 단순합니다" STEP 1·2·3 + 계산 예시 / G 숫자 번역(수수료 6% → 만 원에 600원) -->
+<section class="lt">
+  <h2>원리는<br><span class="acc">단순합니다.</span></h2>
+  <div class="stepx">
+    <div><i>STEP 1</i>같은 채널 · 같은 주문번호끼리 짝</div>
+    <div><i>STEP 2</i>결제금액 − 수수료 = 정산금액인지 계산</div>
+    <div><i>STEP 3</i>안 맞으면 차이와 함께 표시</div>
+  </div>
+  <p style="font-size:18px;font-weight:800;margin-top:36px">예를 들어 주문 한 건</p>
+  <div class="calc">
+    <div class="r"><span>결제금액</span><b>56,700원</b></div>
+    <div class="r"><span>− 수수료 (정산 파일에 적힌 값)</span><b>6,237원</b></div>
+    <div class="r t"><span>= 들어와야 할 정산</span><b>50,463원</b></div>
+    <div class="r"><span>실제 정산 파일</span><b>48,463원</b></div>
+    <div class="r bad"><span>차이 → 「금액 다름」</span><b>−2,000원</b></div>
+  </div>
+  <p class="cap">예시 한 줄입니다. 수수료는 프로그램이 추측하지 않고, 정산 파일에 적힌 값만 씁니다.</p>
+</section>
+
+<!-- S-34~38 "인증부터 하고 시작할게요 / 인증 못 하는 강사는 거르세요" → 매출 인증 대신 시험 결과 -->
+<section class="dk">
+  <span class="emoji">🧪</span>
+  <h2>자랑보다<br><span class="acc">시험 결과부터.</span></h2>
+  <p class="s">시험 자료에 문제를 일부러 숨겨 두고,<br>프로그램이 찾는지 매번 자동으로 확인합니다.</p>
+  <div class="chk">
+    <div class="yes">숨겨 둔 문제·함정 <b>7개</b> — 7개 모두 기대한 결과로 분류</div>
+    <div class="yes">자동 시험 <b>41개</b> 통과</div>
+    <div class="yes">같은 파일을 두 번 돌려도 <b>같은 결과</b></div>
+    <div class="yes">위에 제목 줄, 아래 합계 줄이 있는 정산 파일도 읽음</div>
+    <div class="yes">주문 금액 합계 = 만든 자료 합계</div>
+  </div>
+</section>
+
+<!-- G 겸손 선언 ("몇 개 안 되는 사례들로 함부로 말하지 않겠습니다") -->
+<section class="lt">
+  <div class="letter">
+    <p>셀러님마다 정산 파일이 조금씩 다릅니다.</p>
+    <p>실제 정산 파일은 수수료 칸이 여러 개로 나뉘거나,<br>배송비·반품이 따로 붙거나, 정산 주기가 주문과 어긋날 수 있습니다.</p>
+    <p>그래서 <span class="mark"><b>견본 파일부터 받아서 되는지 먼저 봅니다.</b></span><br>안 되면 안 된다고, 이유까지 말씀드립니다.</p>
+    <p>설치 후 <b>2주 동안</b> 쓰시다 불편한 점은<br>셀러님 입맛대로 고쳐 드립니다.</p>
+  </div>
+</section>
+
+<!-- G "매일 소싱·배송하는 셀러 VS 송장만 입력하는 셀러 — 어떤 셀러가 되고 싶으신가요?" + S-60 두 갈래 비교 -->
+<section class="dk">
+  <h2>매주 한 줄씩 맞춰 보는 셀러<br><span style="color:#8fa8a4">VS</span><br><span class="acc">안 맞는 줄만 보는 셀러</span></h2>
+  <div class="cmp">
+    <div class="col me"><h4>손으로 하면</h4><ul><li>파일마다 열기</li><li>열 이름 눈으로 맞추기</li><li>주문번호 Ctrl+F</li><li>계산기로 빼기</li><li>반품 주는 다시</li><li>"이 줄 어디 있었지?"</li></ul></div>
+    <div class="col ai"><h4>프로그램에 넣으면</h4><ul><li>폴더에 넣기</li><li>자동</li><li>0번</li><li>차이 칸</li><li>줄 합쳐서 표시</li><li>파일·행 번호</li></ul></div>
+  </div>
+  <p style="margin-top:36px;font-size:20px;font-weight:800">어느 쪽이 되고 싶으신가요?</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe1F0meg_HJzowuGG8k86iFi5CGPJ3D36NrUJx7WpP6KbJEBw/viewform" data-goatcounter-click="ss-2" target="_blank" rel="noopener">우리 정산 파일도 되는지 확인 신청</a>
+</section>
+
+<!-- 엑셀 랜딩 계승: "AI는 숫자를 만지지 않는다" 체크 -->
+<section class="dk2">
+  <span class="emoji">🔒</span>
+  <h2><span class="box m">숫자는 코드가 계산합니다</span><br>AI도, 추측도 쓰지 않습니다.</h2>
+  <div class="chk">
+    <div class="no">비슷한 번호끼리 짐작해서 붙이면 → <b>틀린 짝이 생길 수 있음</b></div>
+    <div class="yes">번호가 정확히 같을 때만 짝 → <b>모르면 '확인 필요'로 남김</b></div>
+  </div>
+  <p class="s">정산 자료는 셀러님 PC 밖으로 나가지 않습니다.</p>
+</section>
+
+<!-- S-53~58 자동화 프로세스 3단계 다이어그램 → 세로 단계 -->
+<section class="dk">
+  <span class="label">HOW IT WORKS</span>
+  <h2>넣고 나면<br><span class="acc">이렇게 돌아갑니다</span></h2>
+  <div class="steps">
+    <div class="step"><i>1단계</i>주문 폴더 · 정산 폴더에 엑셀 넣기</div><span class="arrow">▼</span>
+    <div class="step"><i>2단계</i>"정산예정금액 = 지급액 = 입금예정액" 열 맞추기</div><span class="arrow">▼</span>
+    <div class="step"><i>3단계</i>채널 · 주문번호로 짝 짓고 계산</div><span class="arrow">▼</span>
+    <div class="step" style="background:var(--mint);color:var(--ink);border-color:var(--mint)"><i style="background:var(--ink);color:var(--mint)">4단계</i>확인 필요가 맨 위에 있는 보고서 엑셀</div>
+  </div>
+</section>
+
+<!-- S-65~67 커리큘럼·일정 전체 공개 → 보고서 시트 전체 공개 -->
+<section>
+  <span class="label">REPORT</span>
+  <h2>보고서 엑셀 한 개,<br><span class="acc">시트 7장 전부 공개</span></h2>
+  <div class="toc">
+    <div><b>요약</b>확인 필요 건수 · 채널별 주문/정산 금액 · 수수료율</div>
+    <div><b>확인 필요</b>안 맞는 줄만, 무엇을 확인할지와 함께</div>
+    <div><b>정산 대조</b>주문 한 건마다 일치 / 다름 / 없음</div>
+    <div><b>상품별</b>전 채널 합친 상품별 수량 · 금액</div>
+    <div><b>통합주문</b>모든 주문 줄 + 원본 파일 · 행</div>
+    <div><b>통합정산</b>모든 정산 줄 + 원본 파일 · 행</div>
+    <div><b>읽기 알림</b>같은 번호 줄 · 빈 칸 같은 읽기 알림</div>
+  </div>
+  <p class="cap">수수료율은 정산 파일에 적힌 수수료로 계산한 값입니다.</p>
+</section>
+
+<!-- 후기 대신 대상 카드 (엑셀 랜딩 방식) + G "~할수록 주목하세요" -->
+<section class="lt">
+  <h2>채널이 많을수록,<br><span class="mark">주문이 많을수록</span><br>보세요.</h2>
+  <p class="s">이런 셀러님을 생각하며 만들었습니다.</p>
+  <div class="cards">
+    <div class="pc"><span class="av">🛒</span><h4>스마트스토어 + 쿠팡 셀러</h4><p>채널마다 정산 엑셀 모양이 다름.<br><b>주문번호 이름부터 다름.</b></p></div>
+    <div class="pc"><span class="av">🏬</span><h4>자사몰 + 위탁 판매 병행</h4><p>PG 정산은 따로, 위탁은 주문만.<br><b>정산 파일 없는 채널은 '대조 안 함'으로 따로.</b></p></div>
+    <div class="pc"><span class="av">🧾</span><h4>정산 확인 맡은 직원</h4><p>매주 "이번 주 맞아?" 질문을 받음.<br><b>보고서 한 장으로 답하고 싶음.</b></p></div>
+  </div>
+</section>
+
+<!-- 추천 / 안 맞습니다 (엑셀 랜딩 계승) -->
+<section>
+  <h2 style="text-align:left">이런 분께<br>맞습니다</h2>
+  <ul class="fit">
+    <li>판매 채널이 2곳 이상이고 정산 엑셀을 내려받는 셀러</li>
+    <li>정산 금액이 주문과 맞는지 매주(매달) 확인하는 분</li>
+    <li>반품·부분 정산 때문에 합계가 자주 안 맞는 분</li>
+  </ul>
+  <h2 style="text-align:left;margin-top:48px;color:#8a9799">이런 분은<br>안 맞습니다</h2>
+  <ul class="fit no">
+    <li>마켓 로그인·자동 내려받기를 원하는 분 — 하지 않습니다. 내려받은 엑셀을 넣는 데까지입니다</li>
+    <li>주문이 한 주에 몇 건뿐 — 손으로 보시는 게 낫습니다</li>
+    <li>자사몰 주문번호와 PG 거래번호가 서로 다른 곳 — 상담에서 먼저 확인합니다</li>
+    <li>PDF·사진·암호 엑셀, Mac — 하지 않습니다</li>
+  </ul>
+  <p style="text-align:left;margin-top:32px;font-size:22px;font-weight:900"><span class="box dkb">못 하는 것부터 말씀드립니다.</span><br>되는 게 확인된 곳만 진행합니다.</p>
+</section>
+
+<!-- S-69~73 리워드 패키지 카드 → 시범 구성 카드 (할인율·정가 없음, '계획' 표시) -->
+<section class="dk">
+  <span class="label">WHAT YOU GET</span>
+  <h2>받으시는 것<br><span class="box m">이렇게 구성됩니다</span></h2>
+  <div class="rw">
+    <div class="rc"><span class="tab">구성 01</span><span class="new">무료</span><div class="in"><h4>"되는지" 먼저 확인</h4><p>개인정보 지운 주문·정산 견본을 실제로 돌려 보고 <b>된다 / 안 된다와 이유</b>를 답장.</p></div></div>
+    <div class="rc"><span class="tab">구성 02</span><div class="in"><h4>정산 대조 프로그램</h4><p>셀러님 채널 양식에 맞춘 Windows 프로그램. <b>폴더에 넣고 버튼 하나.</b></p></div></div>
+    <div class="rc"><span class="tab">구성 03</span><div class="in"><h4>원격 설치</h4><p>화면을 같이 보며 설치. <b>마켓 비밀번호는 묻지 않습니다.</b></p></div></div>
+    <div class="rc"><span class="tab">구성 04</span><div class="in"><h4>2주 맞춤 조정</h4><p>손으로 하던 결과와 <b>숫자가 같은지</b> 나란히 보고, 불편한 점은 입맛대로 고칩니다.</p></div></div>
+  </div>
+  <p class="s" style="font-size:14px">충청권은 방문 세팅도 가능합니다 (상담 후 추가).</p>
+</section>
+
+<!-- S-74~78 "죄송합니다, 마지막 펀딩 / 한정 인원" + 가격 → 사실만: 시범 셀러 몇 곳, 가격은 상담 후 -->
+<section class="lt">
+  <span class="label">PRICE</span>
+  <h2>가격은<br><span class="mark">견본 확인 후 안내</span></h2>
+  <p class="s">채널 수와 정산 양식을 보고 정합니다.<br>견본 확인은 <b style="color:var(--ink)">무료</b>입니다.</p>
+  <p style="margin-top:28px;font-size:20px;font-weight:800">셀러님 파일에 하나씩 맞춰야 해서<br><span class="box">한 달에 몇 곳만</span> 받습니다.</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe1F0meg_HJzowuGG8k86iFi5CGPJ3D36NrUJx7WpP6KbJEBw/viewform" data-goatcounter-click="ss-price" target="_blank" rel="noopener">우리 정산 파일 확인 신청<small>1분이면 끝 · 되는지 먼저 답해 드립니다</small></a>
+</section>
+
+<!-- S-79~82 메이커 소개 (엑셀 랜딩과 같은 사실만) -->
+<section>
+  <span class="label">MAKER</span>
+  <h2>만든 사람</h2>
+  <div class="maker">
+    <h4>손연욱</h4>
+    <p class="role">오토리 대표 · 1인 업무 자동화 회사</p>
+    <ul>
+      <li>엑셀 자동 취합 프로그램 직접 개발 — 이 정산 대조의 바탕</li>
+      <li>엑셀 취합 프로그램 자동 시험 317개 · 시험용 엑셀 2,000개 검증</li>
+      <li>유튜브 @sajangnote_official</li>
+    </ul>
+  </div>
+  <div class="letter" style="margin-top:28px">
+    <p>정산 확인은 어렵지 않습니다.<br>다만 <b>매주 돌아오고, 줄 수만큼 늘어납니다.</b></p>
+    <p>기능을 늘리는 대신 <span class="mark"><b>안 맞는 줄을 정확히 골라 내는 것 하나</b></span>만 제대로 만들고 있습니다.</p>
+  </div>
+</section>
+
+<!-- S-83 FAQ (긴 답) -->
+<section class="dk">
+  <span class="label">FAQ</span>
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>우리 마켓 정산 파일도 되나요?</summary><p>마켓마다, 셀러마다 정산 파일이 조금씩 달라서 견본으로 먼저 확인합니다. 개인정보를 지운 견본을 보내 주시면 실제로 돌려 보고 된다/안 된다와 이유를 답장합니다.</p></details>
+    <details><summary>마켓에 로그인해서 파일을 가져오나요?</summary><p>아니요. 셀러님이 내려받은 엑셀을 폴더에 넣는 데까지입니다. 마켓 아이디·비밀번호는 묻지 않습니다.</p></details>
+    <details><summary>정산 자료가 밖으로 나가나요?</summary><p>나가지 않습니다. 셀러님 PC 안에서만 계산하고, AI도 쓰지 않습니다.</p></details>
+    <details><summary>수수료율이 채널마다 다른데요?</summary><p>프로그램은 수수료율을 짐작하지 않습니다. 정산 파일에 적힌 수수료를 그대로 쓰고, 일치한 건으로 실제 수수료율을 계산해 요약에 보여 줍니다.</p></details>
+    <details><summary>정산이 주문보다 늦게 들어오면요?</summary><p>그 주문은 '정산 없음'으로 나오고 "아직 정산 전인지 확인"이라고 적힙니다. 채널별 정산 주기에 맞춰 나누는 것은 실제 파일을 보고 정합니다.</p></details>
+    <details><summary>반품·부분 정산은요?</summary><p>같은 주문번호의 정산 줄이 여러 개면 합쳐서 비교하고, 합쳤다는 메모를 남깁니다. 합이 안 맞으면 '금액 다름'으로 표시합니다.</p></details>
+    <details><summary>가격은 얼마인가요?</summary><p>채널 수와 정산 양식을 보고 견본 확인 후 안내합니다. 견본 확인은 무료이고, 안 되는 경우 진행하지 않습니다.</p></details>
+  </div>
+</section>
+
+<!-- G 마무리: "선택은 서포터님에게" + "여기까지 읽어 보신 분이라면" -->
+<section>
+  <h2 class="big">안 맡기셔도<br>됩니다.</h2>
+  <p class="s" style="font-size:19px">주문이 적으면 손으로도 충분히 맞춰 볼 수 있습니다.</p>
+  <p style="font-size:20px;margin-top:28px;font-weight:700">다만</p>
+  <p style="font-size:19px;margin-top:10px;line-height:1.9">"이번 주 정산, 맞긴 맞나…"<br>"반품 들어간 주는 또 계산기."<br>"어느 주문이 빠졌는지 모르겠다."</p>
+  <p style="font-size:20px;margin-top:20px">여기까지 읽으셨다면,<br>이미 이 일이 귀찮으신 겁니다.</p>
+  <h2 style="margin-top:28px"><span class="box dkb">주문 줄 수만큼 손으로</span><br>vs<br><span class="box">안 맞는 줄만</span></h2>
+  <p class="s">선택은 셀러님 몫입니다.</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe1F0meg_HJzowuGG8k86iFi5CGPJ3D36NrUJx7WpP6KbJEBw/viewform" data-goatcounter-click="ss-end" target="_blank" rel="noopener">우리 정산 파일도 되는지 확인 신청<small>견본으로 되는지부터 먼저 봅니다</small></a>
+</section>
+
+<footer>
+  상호 오토리 · 대표 손연욱 · 사업자등록번호 426-15-02975 · 업태 정보통신업 · 종목 응용소프트웨어 개발 및 공급업<br>
+  이메일 autori580@gmail.com · 방문 세팅은 충청권만 (상담 후)<br>
+  화면 속 주문·금액은 예시 자료이며, 마켓 이름은 양식 모양을 설명하려고 쓴 것입니다. 각 마켓과 관계없습니다.<br>
+  <!-- 통신판매업 신고번호: 신고 후 추가 -->
+  © 2026 오토리 (Autori)
+</footer>
+</div>
+<div class="sticky"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1F0meg_HJzowuGG8k86iFi5CGPJ3D36NrUJx7WpP6KbJEBw/viewform" data-goatcounter-click="ss-sticky" target="_blank" rel="noopener">우리 정산 파일도 되는지 확인 신청 →</a></div>
+</body>
+</html>
