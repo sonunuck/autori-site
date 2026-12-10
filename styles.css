@@ -500,3 +500,7 @@ main > .section:first-child { padding-top: calc(var(--header-h) + 120px); }
 .mail-draft p { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--hairline); }
 .mail-draft p span { flex: none; width: 72px; color: var(--ink-mute); }
 .mail-body { margin-top: 14px; white-space: pre-line; }
+
+/* 홈 '실제 화면' 카드: 가로로 긴 캡처는 자르지 않고 통째로 (12/10) */
+.case .shot--fit { display: flex; align-items: center; justify-content: center; background: #fff; }
+.case .shot--fit img { width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: center; padding: 20px; }

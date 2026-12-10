@@ -1,15 +1,378 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>엑셀 자동 취합 — 오토리</title>
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://autori.kr/excel/">
-<meta http-equiv="refresh" content="0; url=/excel/">
-<script>location.replace('/excel/');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>엑셀 자동 취합 — 지점·거래처 엑셀을 모아 검산까지 | 오토리</title>
+  <meta name="description" content="지점·거래처에서 제각각 들어오는 엑셀을 정한 요일에 모아, 검산과 틀린 곳 표시까지 한 보고서로 만드는 Windows 프로그램입니다. 견본 확인은 무료입니다.">
+  <link rel="canonical" href="https://autori.kr/solutions/excel.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="오토리">
+  <meta property="og:title" content="엑셀 자동 취합 | 오토리">
+  <meta property="og:description" content="지점·거래처에서 제각각 들어오는 엑셀을 정한 요일에 모아, 검산과 틀린 곳 표시까지 한 보고서로 만드는 Windows 프로그램입니다. 견본 확인은 무료입니다.">
+  <meta property="og:url" content="https://autori.kr/solutions/excel.html">
+  <meta property="og:image" content="https://autori.kr/assets/og.png">
+  <link rel="icon" href="../assets/favicon.png?v=3" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../styles.css">
+<!--#jsonld-->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://autori.kr/#org",
+   "name": "오토리",
+   "alternateName": "Autori",
+   "url": "https://autori.kr/",
+   "logo": "https://autori.kr/assets/logo/logo-lockup-white.png",
+   "email": "autori580@gmail.com",
+   "description": "매주 되풀이되는 사무 일을 프로그램이 대신하도록 만드는 1인 AI 자동화 회사",
+   "founder": {
+    "@type": "Person",
+    "name": "손연욱"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@sajangnote_official"
+   ]
+  },
+  {
+   "@type": "Service",
+   "name": "엑셀 자동 취합",
+   "description": "지점·거래처에서 제각각 들어오는 엑셀을 정한 요일에 모아 검산과 틀린 곳 표시까지 한 보고서로 만드는 Windows 프로그램",
+   "url": "https://autori.kr/solutions/excel.html",
+   "provider": {
+    "@id": "https://autori.kr/#org"
+   },
+   "areaServed": "KR",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "엑셀 자동 취합 (원격 설치·2주 병행·수정 2회)",
+     "price": "150000",
+     "priceCurrency": "KRW"
+    },
+    {
+     "@type": "Offer",
+     "name": "추가 옵션: 미제출 확인 + 독촉 메일 초안",
+     "price": "90000",
+     "priceCurrency": "KRW"
+    },
+    {
+     "@type": "Offer",
+     "name": "추가: 충청권 방문 세팅",
+     "price": "150000",
+     "priceCurrency": "KRW"
+    },
+    {
+     "@type": "Offer",
+     "name": "월 유지보수",
+     "price": "50000",
+     "priceCurrency": "KRW"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "url": "https://autori.kr/solutions/excel.html",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "엑셀을 하나도 몰라도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "됩니다. 한글 화면에 버튼 하나이고, 설치는 원격으로 같이 합니다. 명령어를 칠 일은 없습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "우리 매출 자료가 밖으로 나가나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "나가지 않습니다. 사장님 PC 안에서만 처리합니다. 오토리는 자료를 받아 둘 서버가 없습니다. AI를 켜면 열 제목과 값의 모양만 보내고, AI를 꺼도 핵심 기능은 동작합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AI가 숫자를 바꾸면 어떡하죠?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "바꾸지 않습니다. AI는 열 이름 고르기만 하고, 계산은 프로그램 코드가 합니다. 모르면 지어내지 않고 여쭤봅니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "회사 메일로도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "지금은 Gmail만 됩니다. 취합 전용 Gmail을 하나 만들거나, 받는 폴더에 넣어 두시면 됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mac에서도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "안 됩니다. Windows 전용이고, PC가 켜져 있어야 정한 시간에 돕니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "20곳보다 많으면요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "견본을 보내 주시면 범위를 보고 따로 안내해 드립니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!--/jsonld-->
 </head>
 <body>
-<p>이 페이지는 <a href="/excel/">https://autori.kr/excel/</a> 로 이동했습니다.</p>
+<!--#header:excel-->
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="../index.html" aria-label="오토리 처음으로"><img src="../assets/logo/logo-lockup-white.png" alt="오토리" width="109" height="34"></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <div class="nav-drop is-current">
+        <button type="button" aria-expanded="false" aria-controls="drop-solutions">솔루션</button>
+        <div class="drop" id="drop-solutions" hidden><a href="../solutions/excel.html" aria-current="page"><strong>엑셀 자동 취합</strong><span>지점·거래처 엑셀을 매주 모아 검산까지 (+미제출 독촉 옵션)</span></a><a href="../solutions/purchase-orders.html"><strong>지점 발주서 취합</strong><span>지점 발주를 공급처별 발주서로 나누고 검산</span></a><a href="../solutions/form-fill.html"><strong>견적서 일괄 작성</strong><span>엑셀 명단 한 장으로 거래처별 견적서·PDF</span></a><a href="../solutions/seller-settlement.html"><strong>마켓 정산 대조</strong><span>스마트스토어·쿠팡 주문과 정산이 맞는지</span></a><a href="../solutions/orders-shipping.html"><strong>주문·송장 자동 정리</strong><span>주문 → 택배 접수 → 마켓별 송장 업로드</span></a><a href="../solutions/reviews.html"><strong>리뷰 분석 + 답글 초안</strong><span>쌓인 리뷰를 답글 초안과 개선 보고서로</span></a></div>
+      </div>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn--fill" href="https://open.kakao.com/o/gR3ErhYi" target="_blank" rel="noopener">문의하기</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="모바일 메뉴" hidden><a href="../index.html">처음으로</a><p class="group">솔루션</p><a class="sub" href="../solutions/excel.html" aria-current="page">엑셀 자동 취합</a><a class="sub" href="../solutions/purchase-orders.html">지점 발주서 취합</a><a class="sub" href="../solutions/form-fill.html">견적서 일괄 작성</a><a class="sub" href="../solutions/seller-settlement.html">마켓 정산 대조</a><a class="sub" href="../solutions/orders-shipping.html">주문·송장 자동 정리</a><a class="sub" href="../solutions/reviews.html">리뷰 분석 + 답글 초안</a><a href="../about.html">소개</a><a href="../contact.html">문의</a><a class="btn btn--fill" href="https://open.kakao.com/o/gR3ErhYi" target="_blank" rel="noopener">오픈채팅으로 문의하기</a></nav>
+</header>
+<!--/header-->
+
+<main id="main">
+
+  <!-- 1. 첫 화면 -->
+  <section class="section--navy hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tags"><span class="tag">견본 확인 무료</span><span class="tag">Windows 프로그램</span></div>
+        <h1 id="hero-title" class="display-xxl">지점 엑셀,<br>넣어 두면<br>합치고 검산까지</h1>
+        <p class="lead">지점·거래처에서 이름도 모양도 다르게 들어오는 엑셀을 정한 요일에 모아, 원본 합계와 대조한 보고서로 만드는 Windows 프로그램입니다.</p>
+        <div class="btn-row">
+          <a class="btn btn--fill" href="https://docs.google.com/forms/d/e/1FAIpQLSfPmnOjYHniAka4ohXgdJXZ7aK9ENPc85kLYHmIbstw0YI6tg/viewform" target="_blank" rel="noopener">무료로 되는지 확인하기</a>
+          <a class="btn btn--line" href="https://open.kakao.com/o/gR3ErhYi" target="_blank" rel="noopener">먼저 물어보기</a>
+        </div>
+      </div>
+      <figure>
+        <a class="screen screen-link" href="../assets/screens/products/excel/hero-inbox.png" target="_blank" rel="noopener" aria-label="받는 폴더 — 지점 엑셀 7개 원본 크게 보기 (새 탭)"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>받는 폴더 — 지점 엑셀 7개</span></div><div class="screen-body"><img src="../assets/screens/products/excel/hero-inbox.png" width="735" height="270" alt="받는 폴더에 쌓인 지점 엑셀 7개. 파일 이름과 모양이 제각각이다"></div></a>
+        <figcaption>프로그램이 실제로 만든 화면입니다. 들어간 숫자·이름은 예시 자료입니다. 누르면 원본이 열립니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. 아픈 점 -->
+  <section class="section section--white" aria-labelledby="say-title">
+    <div class="container split">
+      <div class="sticky">
+        <h2 id="say-title" class="title"><span class="mute">월요일 아침,</span><span class="strong">이런 말 하고 계신가요?</span></h2>
+        <div class="knot-line knot-line--deep" aria-hidden="true"></div>
+      </div>
+      <div>
+        <ul class="quotes">
+          <li class="quote reveal">지점에서 온 엑셀, 왜 다 모양이 달라…</li><li class="quote reveal">매출액, 판매금액, 금액… 다 같은 칸이잖아.</li><li class="quote reveal">합쳤는데 계산기로 한 번 더 더해야 안심돼요.</li><li class="quote reveal">이번 주엔 누가 아직 안 보냈더라…</li>
+        </ul>
+        <p class="quote-turn reveal">받는 폴더에 넣어 두기만 하시면,<br>합치고 검산한 보고서가 정한 요일에 옵니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 흐름 -->
+  <section class="section section--soft" aria-labelledby="flow-title">
+    <div class="container">
+      <h2 id="flow-title" class="title"><span class="mute">엑셀만 모아 주시면,</span><span class="strong">이렇게 정리됩니다.</span></h2>
+      <p class="lead">열 이름을 맞추고, 하나로 합치고, 원본 합계와 대조한 뒤 보고서를 메일로 보내 드립니다. 계산은 AI가 아니라 프로그램 코드가 합니다.</p>
+      <ol class="pills" aria-label="진행 순서">
+        <li><span>모으기</span></li><li><span>열 이름 맞추기</span></li><li><span>합치기</span></li><li><span>검산</span></li><li><span>보고서 메일</span></li>
+      </ol>
+      <div class="io-grid">
+        <div class="card">
+          <h3><span class="ico" aria-hidden="true"><svg class="icon"><use href="../assets/icons/sprite.svg#i-files"/></svg></span>보내 주시는 것</h3>
+          <ul><li>지점·거래처가 보내는 엑셀 그대로 (받는 폴더 또는 취합 전용 Gmail)</li><li>처음 보는 열 이름은 한 번만 알려 주시기</li></ul>
+        </div>
+        <div class="card">
+          <h3><span class="ico" aria-hidden="true"><svg class="icon"><use href="../assets/icons/sprite.svg#i-report"/></svg></span>받으시는 것</h3>
+          <ul><li>보고서 엑셀 6장 — 요약 · 지점별 · 확인필요 · 검산 · 통합데이터 · 매칭결과</li><li>맨 위에 안 낸 곳, 모든 줄에 원본 파일·시트·행 번호</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 실제 화면 -->
+  <section class="section section--white" aria-labelledby="shot-title">
+    <div class="container">
+      <h2 id="shot-title" class="title"><span class="mute">합친 숫자만 주지 않고,</span><span class="strong">틀린 곳을 찾는 보고서까지</span></h2>
+      <p class="lead">그림으로 다시 그리지 않고, 프로그램이 만든 엑셀을 그대로 찍었습니다. 들어간 숫자·이름은 예시 자료입니다.</p>
+      <div class="shot-list"><figure class="shot reveal" style="--w:808px"><a class="screen screen-link" href="../assets/screens/products/excel/report-summary.png" target="_blank" rel="noopener" aria-label="요약 시트 원본 크게 보기 (새 탭)"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>요약 시트</span></div><div class="screen-body"><img src="../assets/screens/products/excel/report-summary.png" width="808" height="539" alt="보고서 요약 시트. 총매출액, 제출 7/8곳, 확인 필요 14건이 보인다" loading="lazy"></div></a><figcaption><b>요약 시트</b> — 몇 곳이 냈는지, 무엇을 확인해야 하는지가 첫 장에 나옵니다.</figcaption></figure><figure class="shot reveal" style="--w:1029px"><a class="screen screen-link" href="../assets/screens/products/excel/report-sheets.png" target="_blank" rel="noopener" aria-label="검산 시트 원본 크게 보기 (새 탭)"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>검산 시트</span></div><div class="screen-body"><img src="../assets/screens/products/excel/report-sheets.png" width="1029" height="515" alt="검산 시트. 파일마다 원본 합계와 통합 합계, 차이가 나온다" loading="lazy"></div></a><figcaption><b>검산 시트</b> — 파일마다 원본 합계와 모은 합계를 대조합니다. 다르면 어느 파일인지 표시합니다.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <!-- 5. 원칙 -->
+  <section class="section section--cream" aria-labelledby="rule-title">
+    <div class="container split">
+      <div class="sticky">
+        <h2 id="rule-title" class="title"><span class="mute">이 프로그램은</span><span class="strong">이렇게 만듭니다</span></h2>
+      </div>
+      <div>
+        <ul class="checks" style="margin-top:0">
+          <li>AI는 열 이름 고르기만 하고, 계산은 프로그램 코드가 합니다. 같은 파일엔 늘 같은 결과입니다.</li><li>모르는 열 이름은 지어내지 않고 여쭤봅니다. 한 번 알려 주시면 기억합니다.</li><li>자료는 사장님 PC 안에서만 처리합니다. 오토리는 자료를 받아 둘 서버가 없습니다.</li><li>대시보드·ERP 연결·앱 화면은 넣지 않습니다. 합치기 · 검산 · 안 낸 곳 표시, 세 가지만 합니다.</li><li>무작위 시험용 엑셀 2,000개로 돌려 합계가 한 번도 다르지 않았고, 자동 시험 317개를 통과했습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 추가 옵션 -->
+  <section class="section section--cream" id="remind" aria-labelledby="remind-title">
+    <div class="container split">
+      <div class="sticky">
+        <h2 id="remind-title" class="title"><span class="mute">추가 옵션</span><span class="strong">미제출 확인 + 독촉 메일 초안</span></h2>
+        <p class="lead">"누가 아직 안 냈지?" 매주 세던 일까지 맡기세요. 엑셀 자동 취합에 +90,000원(VAT 포함)입니다.</p>
+      </div>
+      <div>
+        <ul class="checks" style="margin-top:0">
+          <li>곳마다 제출 · 늦게 냄 · 안 냄을 한 장 현황표로</li>
+          <li>엑셀이 아닌 파일(PDF·사진·한글)도 파일 이름으로 제출 여부 확인</li>
+          <li>안 낸 곳에 보낼 메일 초안 — 1차·2차 문구, 빈 파일 재요청</li>
+          <li>회차별 이력 — 자주 늦는 곳이 한눈에</li>
+          <li>메일은 자동으로 보내지 않습니다. 초안을 확인하고 보내기만 하시면 됩니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 가격 -->
+  <section class="section section--white" id="price" aria-labelledby="pkg-title">
+    <div class="container">
+      <h2 id="pkg-title" class="title"><span class="mute">가격은</span><span class="strong">이렇습니다</span></h2>
+      <p class="lead">양식 1종 · 20곳까지 기준입니다. 견본을 보고 맞는지 먼저 말씀드립니다.</p>
+      <div class="notice" style="margin-top:32px">
+        <strong>견본 확인은 무료입니다</strong>
+        <p>개인정보를 지운 견본으로 먼저 돌려 보고, 안 되는 경우 진행하지 않습니다. 계정·비밀번호는 묻지 않습니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">구성</th><th scope="col">가격 (VAT 포함)</th><th scope="col">내용</th></tr></thead>
+          <tbody>
+            <tr><td><b>엑셀 자동 취합</b></td><td class="price num">150,000원</td><td>양식 1종 · 20곳 · 작업 5일 · 원격 설치 · 2주 병행 · 수정 2회</td></tr><tr><td><b>추가 옵션: 미제출 확인 + 독촉 메일 초안</b></td><td class="price num">+90,000원</td><td>곳마다 제출·늦게 냄·안 냄 현황표, 안 낸 곳에 보낼 메일 초안(1차·2차), 회차별 이력. 메일은 자동으로 보내지 않습니다</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption" style="margin-top:12px">충청권 방문 세팅 +150,000원 · 월 유지보수 50,000원 (선택)</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn--fill" href="https://docs.google.com/forms/d/e/1FAIpQLSfPmnOjYHniAka4ohXgdJXZ7aK9ENPc85kLYHmIbstw0YI6tg/viewform" target="_blank" rel="noopener">무료로 되는지 확인하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 진행 순서 -->
+  <section class="section section--soft" aria-labelledby="step-title">
+    <div class="container split">
+      <div>
+        <h2 id="step-title" class="title"><span class="mute">진행은</span><span class="strong">네 단계입니다</span></h2>
+        <ol class="steps">
+          <li><div><strong>무료 확인</strong><span>개인정보를 지운 견본을 보내 주시면 실제로 돌려 보고 2일 안에 된다/안 된다와 이유를 답합니다.</span></div></li><li><div><strong>세팅</strong><span>사장님 양식에 맞춰 세팅합니다(작업 5일). 원격으로 함께 설치하고, 비밀번호는 묻지 않습니다.</span></div></li><li><div><strong>2주 병행</strong><span>하시던 방식과 나란히 비교합니다. 수정 2회가 들어 있습니다.</span></div></li><li><div><strong>자동 운영</strong><span>취합 전용 Gmail 첨부를 자동으로 가져오게 켜고, 정한 요일마다 보고서가 옵니다.</span></div></li>
+        </ol>
+      </div>
+      <div class="sticky">
+        <div class="card card--cream">
+          <h3 class="heading-lg">설치만 하면 다 되지는 않습니다</h3>
+          <p style="margin-top:8px">처음 보는 열 이름은 한 번 알려 주셔야 하고, 처음 2주는 하시던 방식과 나란히 비교합니다. 그 2주가 지나면 월요일 아침에 할 일은 보고서를 여는 것뿐입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 못 하는 것 / 권하지 않는 분 -->
+  <section class="section section--white" aria-labelledby="no-title">
+    <div class="container">
+      <h2 id="no-title" class="title"><span class="mute">맡기시기 전에</span><span class="strong">못 하는 것부터 말씀드립니다</span></h2>
+      <div class="two-box">
+        <div class="card">
+          <h3 class="heading-lg">못 하는 것</h3>
+          <ul class="dashes"><li>PDF·사진·HWP·암호 엑셀 합치기</li><li>Mac에서 쓰기 — Windows 전용입니다</li><li>PC가 꺼져 있을 때 돌리기</li><li>회사 메일 연결 — 지금은 Gmail만 됩니다</li></ul>
+        </div>
+        <div class="card">
+          <h3 class="heading-lg">권하지 않는 분</h3>
+          <ul class="dashes"><li>파일이 2~3개뿐인 분 — AI 채팅으로 직접 하시는 편이 낫습니다</li><li>양식이 매번 완전히 바뀌는 곳</li></ul>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- 9. 자주 묻는 질문 -->
+  <section class="section section--soft" aria-labelledby="faq-title">
+    <div class="container split">
+      <div class="sticky">
+        <h2 id="faq-title" class="title"><span class="mute">자주</span><span class="strong">묻는 질문</span></h2>
+      </div>
+      <div class="faq" style="margin-top:0">
+        <details><summary>엑셀을 하나도 몰라도 되나요?</summary><div class="a"><p>됩니다. 한글 화면에 버튼 하나이고, 설치는 원격으로 같이 합니다. 명령어를 칠 일은 없습니다.</p></div></details><details><summary>우리 매출 자료가 밖으로 나가나요?</summary><div class="a"><p>나가지 않습니다. 사장님 PC 안에서만 처리합니다. 오토리는 자료를 받아 둘 서버가 없습니다. AI를 켜면 열 제목과 값의 모양만 보내고, AI를 꺼도 핵심 기능은 동작합니다.</p></div></details><details><summary>AI가 숫자를 바꾸면 어떡하죠?</summary><div class="a"><p>바꾸지 않습니다. AI는 열 이름 고르기만 하고, 계산은 프로그램 코드가 합니다. 모르면 지어내지 않고 여쭤봅니다.</p></div></details><details><summary>회사 메일로도 되나요?</summary><div class="a"><p>지금은 Gmail만 됩니다. 취합 전용 Gmail을 하나 만들거나, 받는 폴더에 넣어 두시면 됩니다.</p></div></details><details><summary>Mac에서도 되나요?</summary><div class="a"><p>안 됩니다. Windows 전용이고, PC가 켜져 있어야 정한 시간에 돕니다.</p></div></details><details><summary>20곳보다 많으면요?</summary><div class="a"><p>견본을 보내 주시면 범위를 보고 따로 안내해 드립니다.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 마지막 행동 -->
+  <section class="section--navy cta" aria-labelledby="cta-title">
+    <div class="container">
+      <h2 id="cta-title" class="display-lg">우리 엑셀도 될까요?</h2>
+      <p class="lead">견본을 보내 주시면 실제로 돌려 보고 2일 안에 된다/안 된다와 이유를 답장합니다.</p>
+      <div class="btn-row">
+        <a class="btn btn--fill" href="https://docs.google.com/forms/d/e/1FAIpQLSfPmnOjYHniAka4ohXgdJXZ7aK9ENPc85kLYHmIbstw0YI6tg/viewform" target="_blank" rel="noopener">무료로 되는지 확인하기</a>
+      </div>
+      <div class="sub-links">
+        <a href="https://open.kakao.com/o/gR3ErhYi" target="_blank" rel="noopener">오픈채팅으로 묻기</a>
+        <a href="https://kmong.com/gig/839912" target="_blank" rel="noopener">크몽에서 보기</a>
+        <a href="mailto:autori580@gmail.com">이메일 보내기</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--#footer-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/logo/logo-lockup-white.png" alt="오토리" width="96" height="30">
+        <p>매주 되풀이되는 사무 일을 프로그램이 대신하도록 만드는 1인 AI 자동화 회사입니다.</p>
+      </div>
+      <div><h2>솔루션</h2><ul><li><a href="../solutions/excel.html">엑셀 자동 취합</a></li><li><a href="../solutions/purchase-orders.html">지점 발주서 취합</a></li><li><a href="../solutions/form-fill.html">견적서 일괄 작성</a></li><li><a href="../solutions/seller-settlement.html">마켓 정산 대조</a></li><li><a href="../solutions/orders-shipping.html">주문·송장 자동 정리</a></li><li><a href="../solutions/reviews.html">리뷰 분석 + 답글 초안</a></li></ul></div>
+      <div><h2>오토리</h2><ul>
+        <li><a href="../index.html">처음으로</a></li>
+        <li><a href="../about.html">소개</a></li>
+        <li><a href="../contact.html">문의</a></li>
+        <li><a href="mailto:autori580@gmail.com">autori580@gmail.com</a></li>
+        <li><a href="https://www.youtube.com/@sajangnote_official" target="_blank" rel="noopener">유튜브 @sajangnote_official</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 오토리 (Autori)</p>
+      <p class="biz">상호 오토리 · 대표 손연욱 · 사업자등록번호 426-15-02975 · 업태 정보통신업 · 종목 응용소프트웨어 개발 및 공급업 · 이메일 autori580@gmail.com</p>
+      <p class="legal-links"><a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p>전화 상담은 하지 않습니다. 문의 양식이나 이메일로 연락해 주세요. 방문 세팅은 충청권만 (상담 후).</p>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../script.js" defer></script>
 </body>
 </html>

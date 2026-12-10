@@ -1,15 +1,347 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>마켓 정산 대조 — 오토리</title>
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://autori.kr/seller/">
-<meta http-equiv="refresh" content="0; url=/seller/">
-<script>location.replace('/seller/');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마켓 정산 대조 — 스마트스토어·쿠팡·자사몰 주문 vs 정산 | 오토리</title>
+  <meta name="description" content="스마트스토어·쿠팡 주문과 정산 파일을 주문번호로 맞춰 안 맞는 줄만 보여 주는 Windows 프로그램입니다. 견본 확인은 무료입니다.">
+  <link rel="canonical" href="https://autori.kr/solutions/seller-settlement.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="오토리">
+  <meta property="og:title" content="마켓 정산 대조 | 오토리">
+  <meta property="og:description" content="스마트스토어·쿠팡 주문과 정산 파일을 주문번호로 맞춰 안 맞는 줄만 보여 주는 Windows 프로그램입니다. 견본 확인은 무료입니다.">
+  <meta property="og:url" content="https://autori.kr/solutions/seller-settlement.html">
+  <meta property="og:image" content="https://autori.kr/assets/og.png">
+  <link rel="icon" href="../assets/favicon.png?v=3" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../styles.css">
+<!--#jsonld-->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://autori.kr/#org",
+   "name": "오토리",
+   "alternateName": "Autori",
+   "url": "https://autori.kr/",
+   "logo": "https://autori.kr/assets/logo/logo-lockup-white.png",
+   "email": "autori580@gmail.com",
+   "description": "매주 되풀이되는 사무 일을 프로그램이 대신하도록 만드는 1인 AI 자동화 회사",
+   "founder": {
+    "@type": "Person",
+    "name": "손연욱"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@sajangnote_official"
+   ]
+  },
+  {
+   "@type": "Service",
+   "name": "마켓 정산 대조",
+   "description": "스마트스토어·쿠팡 주문과 정산 파일을 주문번호로 맞춰 안 맞는 줄만 보여 주는 Windows 프로그램",
+   "url": "https://autori.kr/solutions/seller-settlement.html",
+   "provider": {
+    "@id": "https://autori.kr/#org"
+   },
+   "areaServed": "KR",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "마켓 정산 대조 (채널 2곳·원격 설치·2주 맞춤 조정)",
+     "price": "330000",
+     "priceCurrency": "KRW"
+    },
+    {
+     "@type": "Offer",
+     "name": "추가: 충청권 방문 세팅",
+     "price": "150000",
+     "priceCurrency": "KRW"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "url": "https://autori.kr/solutions/seller-settlement.html",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "우리 마켓 정산 파일도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "마켓마다, 셀러마다 정산 파일이 조금씩 달라서 견본으로 먼저 확인합니다. 개인정보를 지운 견본을 보내 주시면 실제로 돌려 보고 된다/안 된다와 이유를 답장합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "마켓에 로그인해서 파일을 가져오나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. 셀러님이 내려받은 엑셀을 폴더에 넣는 데까지입니다. 마켓 아이디·비밀번호는 묻지 않습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "정산 자료가 밖으로 나가나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "나가지 않습니다. 셀러님 PC 안에서만 계산하고, AI도 쓰지 않습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "수수료율이 채널마다 다른데요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "프로그램은 수수료율을 짐작하지 않습니다. 정산 파일에 적힌 수수료를 그대로 쓰고, 일치한 건으로 실제 수수료율을 계산해 요약에 보여 줍니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "정산이 주문보다 늦게 들어오면요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "그 주문은 &#x27;정산 없음&#x27;으로 나오고 \"아직 정산 전인지 확인\"이라고 적힙니다. 채널별 정산 주기에 맞춰 나누는 것은 실제 파일을 보고 정합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "반품·부분 정산은요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "같은 주문번호의 정산 줄이 여러 개면 합쳐서 비교하고, 합쳤다는 메모를 남깁니다. 합이 안 맞으면 &#x27;금액 다름&#x27;으로 표시합니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!--/jsonld-->
 </head>
 <body>
-<p>이 페이지는 <a href="/seller/">https://autori.kr/seller/</a> 로 이동했습니다.</p>
+<!--#header:seller-->
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="../index.html" aria-label="오토리 처음으로"><img src="../assets/logo/logo-lockup-white.png" alt="오토리" width="109" height="34"></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <div class="nav-drop is-current">
+        <button type="button" aria-expanded="false" aria-controls="drop-solutions">솔루션</button>
+        <div class="drop" id="drop-solutions" hidden><a href="../solutions/excel.html"><strong>엑셀 자동 취합</strong><span>지점·거래처 엑셀을 매주 모아 검산까지 (+미제출 독촉 옵션)</span></a><a href="../solutions/purchase-orders.html"><strong>지점 발주서 취합</strong><span>지점 발주를 공급처별 발주서로 나누고 검산</span></a><a href="../solutions/form-fill.html"><strong>견적서 일괄 작성</strong><span>엑셀 명단 한 장으로 거래처별 견적서·PDF</span></a><a href="../solutions/seller-settlement.html" aria-current="page"><strong>마켓 정산 대조</strong><span>스마트스토어·쿠팡 주문과 정산이 맞는지</span></a><a href="../solutions/orders-shipping.html"><strong>주문·송장 자동 정리</strong><span>주문 → 택배 접수 → 마켓별 송장 업로드</span></a><a href="../solutions/reviews.html"><strong>리뷰 분석 + 답글 초안</strong><span>쌓인 리뷰를 답글 초안과 개선 보고서로</span></a></div>
+      </div>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn--fill" href="https://open.kakao.com/o/gR3ErhYi" target="_blank" rel="noopener">문의하기</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="모바일 메뉴" hidden><a href="../index.html">처음으로</a><p class="group">솔루션</p><a class="sub" href="../solutions/excel.html">엑셀 자동 취합</a><a class="sub" href="../solutions/purchase-orders.html">지점 발주서 취합</a><a class="sub" href="../solutions/form-fill.html">견적서 일괄 작성</a><a class="sub" href="../solutions/seller-settlement.html" aria-current="page">마켓 정산 대조</a><a class="sub" href="../solutions/orders-shipping.html">주문·송장 자동 정리</a><a class="sub" href="../solutions/reviews.html">리뷰 분석 + 답글 초안</a><a href="../about.html">소개</a><a href="../contact.html">문의</a><a class="btn btn--fill" href="https://open.kakao.com/o/gR3ErhYi" target="_blank" rel="noopener">오픈채팅으로 문의하기</a></nav>
+</header>
+<!--/header-->
+
+<main id="main">
+
+  <!-- 1. 첫 화면 -->
+  <section class="section--navy hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tags"><span class="tag">견본 확인 무료</span><span class="tag">Windows 프로그램</span></div>
+        <h1 id="hero-title" class="display-xxl">주문과 정산,<br>안 맞는 줄만<br>맨 위에</h1>
+        <p class="lead">채널마다 모양이 다른 주문·정산 엑셀을 주문번호로 짝지어, 빠진 정산과 다른 금액만 골라 보여 주는 Windows 프로그램입니다.</p>
+        <div class="btn-row">
+          <a class="btn btn--fill" href="https://docs.google.com/forms/d/e/1FAIpQLSe1F0meg_HJzowuGG8k86iFi5CGPJ3D36NrUJx7WpP6KbJEBw/viewform" target="_blank" rel="noopener">무료로 되는지 확인하기</a>
+          <a class="btn btn--line" href="https://open.kakao.com/o/gR3ErhYi" target="_blank" rel="noopener">먼저 물어보기</a>
+        </div>
+      </div>
+      <figure>
+        <a class="screen screen-link" href="../assets/screens/products/seller/check.png" target="_blank" rel="noopener" aria-label="확인 필요 시트 원본 크게 보기 (새 탭)"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>확인 필요 시트</span></div><div class="screen-body"><img src="../assets/screens/products/seller/check.png" width="689" height="182" alt="확인 필요 시트. 정산 없음·금액 다름 줄이 무엇을 확인할지와 함께 나온다"></div></a>
+        <figcaption>프로그램이 실제로 만든 화면입니다. 들어간 숫자·이름은 예시 자료입니다. 누르면 원본이 열립니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. 아픈 점 -->
+  <section class="section section--white" aria-labelledby="say-title">
+    <div class="container split">
+      <div class="sticky">
+        <h2 id="say-title" class="title"><span class="mute">정산 메일,</span><span class="strong">이런 말 하고 계신가요?</span></h2>
+        <div class="knot-line knot-line--deep" aria-hidden="true"></div>
+      </div>
+      <div>
+        <ul class="quotes">
+          <li class="quote reveal">스마트스토어는 상품주문번호, 쿠팡은 주문번호…</li><li class="quote reveal">정산예정금액, 지급액, 입금예정액… 다 같은 칸인데.</li><li class="quote reveal">반품 들어간 주는 숫자가 또 안 맞아요.</li><li class="quote reveal">정산이 주문보다 적은 건 알겠는데, 어느 주문인지 모르겠어요.</li>
+        </ul>
+        <p class="quote-turn reveal">그 "어느 주문"을<br>줄 단위로 찾아 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 흐름 -->
+  <section class="section section--soft" aria-labelledby="flow-title">
+    <div class="container">
+      <h2 id="flow-title" class="title"><span class="mute">내려받은 엑셀만 넣으시면,</span><span class="strong">이렇게 맞춰 봅니다.</span></h2>
+      <p class="lead">같은 채널·같은 주문번호끼리 짝을 짓고, 결제금액 − 수수료 = 정산금액인지 계산한 뒤, 안 맞으면 차이와 함께 표시합니다.</p>
+      <ol class="pills" aria-label="진행 순서">
+        <li><span>엑셀 넣기</span></li><li><span>열 이름 맞추기</span></li><li><span>주문번호로 짝</span></li><li><span>안 맞는 줄 표시</span></li>
+      </ol>
+      <div class="io-grid">
+        <div class="card">
+          <h3><span class="ico" aria-hidden="true"><svg class="icon"><use href="../assets/icons/sprite.svg#i-files"/></svg></span>보내 주시는 것</h3>
+          <ul><li>채널마다 내려받은 주문 엑셀</li><li>같은 기간 정산 엑셀</li></ul>
+        </div>
+        <div class="card">
+          <h3><span class="ico" aria-hidden="true"><svg class="icon"><use href="../assets/icons/sprite.svg#i-report"/></svg></span>받으시는 것</h3>
+          <ul><li>보고서 엑셀 1개, 시트 7장 — 요약 · 확인 필요 · 정산 대조 · 상품별 · 통합주문 · 통합정산 · 읽기 알림</li><li>안 맞는 줄마다 무엇을 확인할지와 원본 파일·행 번호</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 실제 화면 -->
+  <section class="section section--white" aria-labelledby="shot-title">
+    <div class="container">
+      <h2 id="shot-title" class="title"><span class="mute">후기 대신,</span><span class="strong">결과 화면부터 보여 드립니다</span></h2>
+      <p class="lead">그림으로 다시 그리지 않고, 프로그램이 만든 엑셀을 그대로 찍었습니다. 들어간 숫자·이름은 예시 자료입니다.</p>
+      <div class="shot-list"><figure class="shot reveal" style="--w:761px"><a class="screen screen-link" href="../assets/screens/products/seller/summary.png" target="_blank" rel="noopener" aria-label="요약 시트 원본 크게 보기 (새 탭)"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>요약 시트</span></div><div class="screen-body"><img src="../assets/screens/products/seller/summary.png" width="761" height="270" alt="요약 시트. 맨 위에 확인 필요 건수, 아래에 채널별 표" loading="lazy"></div></a><figcaption><b>요약 시트</b> — 맨 위에 확인 필요 건수, 아래에 채널별 주문·정산 금액과 수수료율이 나옵니다.</figcaption></figure><figure class="shot reveal" style="--w:689px"><a class="screen screen-link" href="../assets/screens/products/seller/match.png" target="_blank" rel="noopener" aria-label="정산 대조 시트 원본 크게 보기 (새 탭)"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>정산 대조 시트</span></div><div class="screen-body"><img src="../assets/screens/products/seller/match.png" width="689" height="358" alt="정산 대조 시트. 주문 한 건마다 주문 금액·수수료·정산 금액·차이" loading="lazy"></div></a><figcaption><b>정산 대조 시트</b> — 주문 한 건마다 주문 금액 · 수수료 · 정산 금액 · 차이를 보여 줍니다.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <!-- 5. 원칙 -->
+  <section class="section section--cream" aria-labelledby="rule-title">
+    <div class="container split">
+      <div class="sticky">
+        <h2 id="rule-title" class="title"><span class="mute">숫자는</span><span class="strong">코드가 계산합니다</span></h2>
+      </div>
+      <div>
+        <ul class="checks" style="margin-top:0">
+          <li>주문번호가 정확히 같을 때만 짝을 짓습니다. 비슷한 번호를 짐작해서 붙이지 않습니다.</li><li>수수료는 추측하지 않고 정산 파일에 적힌 값만 씁니다.</li><li>한 주문이 정산 여러 줄로 나뉘면 합쳐서 보고, 합쳤다고 적어 둡니다.</li><li>AI는 쓰지 않습니다. 정산 자료는 셀러님 PC 밖으로 나가지 않습니다.</li><li>시험 자료에 숨겨 둔 문제·함정 7개를 모두 기대한 결과로 분류했고, 자동 시험 41개를 통과했습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 가격 -->
+  <section class="section section--white" id="price" aria-labelledby="pkg-title">
+    <div class="container">
+      <h2 id="pkg-title" class="title"><span class="mute">가격은</span><span class="strong">이렇습니다</span></h2>
+      <p class="lead">판매 채널 2곳까지 기준입니다. 채널이 더 있으면 견본 확인 때 먼저 말씀드립니다.</p>
+      <div class="notice" style="margin-top:32px">
+        <strong>견본 확인은 무료입니다</strong>
+        <p>개인정보를 지운 견본으로 먼저 돌려 보고, 안 되는 경우 진행하지 않습니다. 계정·비밀번호는 묻지 않습니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">구성</th><th scope="col">가격 (VAT 포함)</th><th scope="col">내용</th></tr></thead>
+          <tbody>
+            <tr><td><b>마켓 정산 대조</b></td><td class="price num">330,000원</td><td>판매 채널 2곳까지 · 원격 설치 · 2주 맞춤 조정</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption" style="margin-top:12px">충청권 방문 세팅 +150,000원 · 월 유지보수 50,000원 (선택)</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn--fill" href="https://docs.google.com/forms/d/e/1FAIpQLSe1F0meg_HJzowuGG8k86iFi5CGPJ3D36NrUJx7WpP6KbJEBw/viewform" target="_blank" rel="noopener">무료로 되는지 확인하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 진행 순서 -->
+  <section class="section section--soft" aria-labelledby="step-title">
+    <div class="container split">
+      <div>
+        <h2 id="step-title" class="title"><span class="mute">진행은</span><span class="strong">네 단계입니다</span></h2>
+        <ol class="steps">
+          <li><div><strong>무료 확인</strong><span>개인정보 지운 주문·정산 견본을 실제로 돌려 보고 된다/안 된다와 이유를 답합니다.</span></div></li><li><div><strong>세팅</strong><span>셀러님 채널 양식에 맞춘 Windows 프로그램을 만듭니다.</span></div></li><li><div><strong>원격 설치</strong><span>화면을 같이 보며 설치합니다. 마켓 비밀번호는 묻지 않습니다.</span></div></li><li><div><strong>2주 맞춤 조정</strong><span>손으로 하던 결과와 숫자가 같은지 나란히 보고, 불편한 점을 고칩니다.</span></div></li>
+        </ol>
+      </div>
+      <div class="sticky">
+        <div class="card card--cream">
+          <h3 class="heading-lg">정산 파일은 셀러님마다 다릅니다</h3>
+          <p style="margin-top:8px">수수료 칸이 여러 개로 나뉘거나, 배송비·반품이 따로 붙기도 합니다. 그래서 견본부터 받아 되는지 먼저 봅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 못 하는 것 / 권하지 않는 분 -->
+  <section class="section section--white" aria-labelledby="no-title">
+    <div class="container">
+      <h2 id="no-title" class="title"><span class="mute">맡기시기 전에</span><span class="strong">못 하는 것부터 말씀드립니다</span></h2>
+      <div class="two-box">
+        <div class="card">
+          <h3 class="heading-lg">못 하는 것</h3>
+          <ul class="dashes"><li>마켓 로그인·자동 내려받기 — 내려받은 엑셀을 넣는 데까지입니다</li><li>PDF·사진·암호 엑셀 읽기</li><li>Mac에서 쓰기 — Windows 전용입니다</li></ul>
+        </div>
+        <div class="card">
+          <h3 class="heading-lg">권하지 않는 분</h3>
+          <ul class="dashes"><li>주문이 한 주에 몇 건뿐인 곳 — 손으로 보시는 게 낫습니다</li><li>자사몰 주문번호와 PG 거래번호가 서로 다른 곳 — 상담에서 먼저 확인합니다</li></ul>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:24px">화면 속 주문·금액은 예시 자료이며, 마켓 이름은 양식 모양을 설명하려고 쓴 것입니다. 각 마켓과 관계없습니다.</p>
+    </div>
+  </section>
+
+  <!-- 9. 자주 묻는 질문 -->
+  <section class="section section--soft" aria-labelledby="faq-title">
+    <div class="container split">
+      <div class="sticky">
+        <h2 id="faq-title" class="title"><span class="mute">자주</span><span class="strong">묻는 질문</span></h2>
+      </div>
+      <div class="faq" style="margin-top:0">
+        <details><summary>우리 마켓 정산 파일도 되나요?</summary><div class="a"><p>마켓마다, 셀러마다 정산 파일이 조금씩 달라서 견본으로 먼저 확인합니다. 개인정보를 지운 견본을 보내 주시면 실제로 돌려 보고 된다/안 된다와 이유를 답장합니다.</p></div></details><details><summary>마켓에 로그인해서 파일을 가져오나요?</summary><div class="a"><p>아니요. 셀러님이 내려받은 엑셀을 폴더에 넣는 데까지입니다. 마켓 아이디·비밀번호는 묻지 않습니다.</p></div></details><details><summary>정산 자료가 밖으로 나가나요?</summary><div class="a"><p>나가지 않습니다. 셀러님 PC 안에서만 계산하고, AI도 쓰지 않습니다.</p></div></details><details><summary>수수료율이 채널마다 다른데요?</summary><div class="a"><p>프로그램은 수수료율을 짐작하지 않습니다. 정산 파일에 적힌 수수료를 그대로 쓰고, 일치한 건으로 실제 수수료율을 계산해 요약에 보여 줍니다.</p></div></details><details><summary>정산이 주문보다 늦게 들어오면요?</summary><div class="a"><p>그 주문은 &#x27;정산 없음&#x27;으로 나오고 &quot;아직 정산 전인지 확인&quot;이라고 적힙니다. 채널별 정산 주기에 맞춰 나누는 것은 실제 파일을 보고 정합니다.</p></div></details><details><summary>반품·부분 정산은요?</summary><div class="a"><p>같은 주문번호의 정산 줄이 여러 개면 합쳐서 비교하고, 합쳤다는 메모를 남깁니다. 합이 안 맞으면 &#x27;금액 다름&#x27;으로 표시합니다.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 마지막 행동 -->
+  <section class="section--navy cta" aria-labelledby="cta-title">
+    <div class="container">
+      <h2 id="cta-title" class="display-lg">우리 정산 파일도 될까요?</h2>
+      <p class="lead">주문·정산 견본을 보내 주시면 실제로 돌려 보고 된다/안 된다와 이유를 답장합니다.</p>
+      <div class="btn-row">
+        <a class="btn btn--fill" href="https://docs.google.com/forms/d/e/1FAIpQLSe1F0meg_HJzowuGG8k86iFi5CGPJ3D36NrUJx7WpP6KbJEBw/viewform" target="_blank" rel="noopener">무료로 되는지 확인하기</a>
+      </div>
+      <div class="sub-links">
+        <a href="https://open.kakao.com/o/gR3ErhYi" target="_blank" rel="noopener">오픈채팅으로 묻기</a>
+        
+        <a href="mailto:autori580@gmail.com">이메일 보내기</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--#footer-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/logo/logo-lockup-white.png" alt="오토리" width="96" height="30">
+        <p>매주 되풀이되는 사무 일을 프로그램이 대신하도록 만드는 1인 AI 자동화 회사입니다.</p>
+      </div>
+      <div><h2>솔루션</h2><ul><li><a href="../solutions/excel.html">엑셀 자동 취합</a></li><li><a href="../solutions/purchase-orders.html">지점 발주서 취합</a></li><li><a href="../solutions/form-fill.html">견적서 일괄 작성</a></li><li><a href="../solutions/seller-settlement.html">마켓 정산 대조</a></li><li><a href="../solutions/orders-shipping.html">주문·송장 자동 정리</a></li><li><a href="../solutions/reviews.html">리뷰 분석 + 답글 초안</a></li></ul></div>
+      <div><h2>오토리</h2><ul>
+        <li><a href="../index.html">처음으로</a></li>
+        <li><a href="../about.html">소개</a></li>
+        <li><a href="../contact.html">문의</a></li>
+        <li><a href="mailto:autori580@gmail.com">autori580@gmail.com</a></li>
+        <li><a href="https://www.youtube.com/@sajangnote_official" target="_blank" rel="noopener">유튜브 @sajangnote_official</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 오토리 (Autori)</p>
+      <p class="biz">상호 오토리 · 대표 손연욱 · 사업자등록번호 426-15-02975 · 업태 정보통신업 · 종목 응용소프트웨어 개발 및 공급업 · 이메일 autori580@gmail.com</p>
+      <p class="legal-links"><a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p>전화 상담은 하지 않습니다. 문의 양식이나 이메일로 연락해 주세요. 방문 세팅은 충청권만 (상담 후).</p>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../script.js" defer></script>
 </body>
 </html>
