@@ -2,8 +2,13 @@
    보내는 곳: 구글 설문지 '오토리 — 우선 상담 신청 (홈페이지)' (응답은 설문지 안에만, 구글 시트 없음)
    설정은 도구/우선상담_설문_만들기.gs 실행 로그의 JSON을 그대로 넣는다. */
 var APPLY_CONFIG = {
-  FORM_ID: '',            // 예: 1FAIpQLS... (비어 있으면 '준비 중' 안내)
-  ENTRY: {},              // { name:'entry.123', company:..., honorific, phone, contact, calltime, email, size, branches, interest, when, budget, pain, source, path, consent }
+  FORM_ID: '1FAIpQLSfnEX-JI6pmqwdFKevNWj3kvGc70qfMvIM4lnGYNsfQtn1Adw',
+  ENTRY: {
+    name: 'entry.843709731', company: 'entry.385404695', honorific: 'entry.1442922706', phone: 'entry.1436656811',
+    contact: 'entry.644858804', calltime: 'entry.1868696270', email: 'entry.1693195937', size: 'entry.503633110',
+    branches: 'entry.1582046945', interest: 'entry.1504299252', when: 'entry.204847016', budget: 'entry.36138813',
+    pain: 'entry.980872890', source: 'entry.999962954', path: 'entry.268117205', consent: 'entry.328612758'
+  },
   CONSENT: '위 내용에 동의합니다'
 };
 
