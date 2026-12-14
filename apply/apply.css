@@ -1,0 +1,110 @@
+/* 오토리 우선 상담 신청 — hgnet /youtube/ax 형태 (2026-12-14 대표 지시)
+   어두운 바탕 + 흰 양식 카드 + 기본 동그라미·네모 선택칸 + 아래 고정 바. 강조색은 오토리 살구 하나. */
+.ap { --ap-dark: #0B0B0C; --ap-dark-2: #161718; --ap-cream: #FAF2EA; --ap-ink: #1A1B1D; --ap-ink-2: #5F6368; --ap-line: #878F87; --ap-acc: #FEB17B; --ap-acc-hover: #FFC49A; --ap-red: #D9442B; }
+body.ap-page { background: #0B0B0C; padding-bottom: 96px; }
+.ap-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* 위 막대 + 띠 */
+.ap-top { position: sticky; top: 0; z-index: 50; }
+.ap-top__in { display: flex; align-items: center; gap: 20px; height: 52px; }
+.ap-top { background: #0B0B0C; border-bottom: 1px solid rgba(255,255,255,.08); }
+.ap-top__logo img { height: 26px; width: auto; }
+.ap-top__ask { font-size: 14px; color: #F7F4EF; font-weight: 600; }
+.ap-top__ask a { color: #F7F4EF; margin-left: 6px; text-underline-offset: 4px; }
+.ap-ribbon { background: #FEB17B; color: #111; text-align: center; font-size: 14px; font-weight: 700; padding: 10px 16px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.ap-ribbon span { width: 7px; height: 7px; border-radius: 50%; background: #111; flex: none; }
+
+/* 첫 화면 */
+.ap-hero { min-height: calc(100vh - 96px); display: flex; align-items: center; padding: 96px 0 120px; background: radial-gradient(60% 50% at 85% 10%, rgba(254,177,123,.10), transparent 70%), #0B0B0C; }
+.ap-eyebrow { color: #FEB17B; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+.ap-hero h1 { font-size: clamp(34px, 5.2vw, 60px); line-height: 1.28; letter-spacing: -.035em; font-weight: 800; color: #F7F4EF; }
+.ap-hero h1 em { font-style: normal; color: #FEB17B; }
+.ap-hero__sub { margin-top: 26px; font-size: 18px; color: #E8E4DE; font-weight: 600; }
+.ap-hero__note { margin-top: 10px; font-size: 14px; color: #A9A49D; }
+.ap-hero .ap-btn { margin-top: 56px; }
+
+/* 버튼 (알약 아님, 8px) */
+.ap-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 8px; background: #FEB17B; color: #111; font-size: 17px; font-weight: 700; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: background .15s; }
+.ap-btn:hover { background: #FFC49A; }
+.ap-btn:disabled { opacity: .6; cursor: wait; }
+.ap-btn--block { width: 100%; min-height: 58px; font-size: 18px; }
+
+/* 혜택 */
+.ap-perks { background: linear-gradient(180deg, #FEB17B 0%, #FDD3B3 100%); padding: 112px 0; text-align: center; color: #111; }
+.ap-tag { display: inline-flex; align-items: center; gap: 8px; background: #D9442B; color: #fff; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+.ap-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.ap-h2 { margin-top: 18px; font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+.ap-perk-list { list-style: none; margin: 56px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ap-perk-list li { background: #fff; border-radius: 12px; padding: 40px 28px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.ap-perk__no { display: inline-block; background: #1A1B1D; color: #FEB17B; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.ap-perk-list h3 { margin-top: 16px; font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #111; }
+.ap-perk-list p { margin-top: 10px; font-size: 15px; color: #4A4D52; line-height: 1.65; }
+
+/* 진행 방식 */
+.ap-steps { background: #FAFAFA; color: #111; padding: 112px 0; }
+.ap-h2--left { margin-top: 0; }
+.ap-steps__sub { margin-top: 12px; color: #5F6368; font-size: 16px; }
+.ap-step-list { list-style: none; counter-reset: s; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid #111; }
+.ap-step-list li { counter-increment: s; padding: 24px 20px 8px 0; display: grid; gap: 8px; }
+.ap-step-list li::before { content: counter(s) "단계"; font-size: 13px; font-weight: 800; color: #C9692F; }
+.ap-step-list b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.ap-step-list span { font-size: 15px; color: #4A4D52; line-height: 1.6; }
+
+/* 신청 */
+.ap-apply { background: radial-gradient(70% 40% at 50% 0%, rgba(254,177,123,.10), transparent 70%), #161718; padding: 112px 0 120px; text-align: center; color: #F7F4EF; }
+.ap-apply .ap-h2 { margin-top: 0; }
+.ap-apply__sub { margin-top: 14px; color: #CFCAC3; font-size: 16px; }
+.ap-form, .ap-done { max-width: 640px; margin: 48px auto 0; background: #fff; color: #1F1F1F; border-radius: 14px; padding: 40px 32px; text-align: left; display: grid; gap: 30px; }
+.ap-form__req { font-size: 13px; color: #5F6368; }
+.ap-form .req { color: #D9442B; }
+.ap-form .opt { color: #5F6368; font-weight: 400; font-size: 13px; }
+.ap-form .f { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.ap-form .f > label:not(.o), .ap-form legend { font-size: 15px; font-weight: 700; color: #1F1F1F; padding: 0; margin-bottom: 2px; }
+.ap-form input[type="text"], .ap-form input[type="tel"], .ap-form input[type="email"], .ap-form select, .ap-form textarea {
+  width: 100%; min-height: 50px; padding: 12px 16px; border: 1px solid #878F87; border-radius: 8px; background: #fff; color: #1F1F1F; font: inherit; font-size: 16px;
+}
+.ap-form textarea { resize: vertical; line-height: 1.6; }
+.ap-form ::placeholder { color: #8A8F94; }
+.ap-form input:focus, .ap-form select:focus, .ap-form textarea:focus { outline: none; border-color: #C9692F; box-shadow: 0 0 0 3px rgba(254,177,123,.35); }
+.ap-form .hint { font-size: 13px; color: #5F6368; }
+.ap-form .o { display: flex; align-items: center; gap: 14px; min-height: 40px; font-size: 15px; color: #1F1F1F; cursor: pointer; padding-left: 8px; }
+.ap-form .o input { width: 20px; height: 20px; margin: 0; accent-color: #C9692F; flex: none; }
+.ap-privacy { background: #F3F4F5; border-radius: 8px; padding: 22px 22px 18px; display: grid; gap: 12px; font-size: 13px; color: #3C4043; }
+.ap-privacy__t { font-weight: 700; color: #1F1F1F; }
+.ap-privacy dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 0; }
+.ap-privacy dt { font-weight: 700; color: #1F1F1F; }
+.ap-privacy dd { margin: 0; }
+.ap-privacy__n { color: #5F6368; }
+.ap-consent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #E1E3E6; font-size: 15px; font-weight: 700; color: #1F1F1F; cursor: pointer; min-height: 44px; }
+.ap-consent input { width: 20px; height: 20px; margin: 0 4px 0 0; accent-color: #C9692F; }
+.ap-consent a { color: #C9692F; font-weight: 500; font-size: 13px; }
+.ap-error { color: #D9442B; font-weight: 700; font-size: 15px; }
+.ap-form__foot { text-align: center; font-size: 14px; color: #5F6368; }
+.ap-done h3 { font-size: 22px; font-weight: 800; }
+.ap-done p { color: #3C4043; }
+
+/* 아래 고정 바 */
+.ap-bar { position: fixed; left: 0; right: 0; bottom: 16px; z-index: 60; transition: transform .25s, opacity .25s; }
+.ap-bar__in { background: #fff; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 24px; max-width: 1040px; }
+.ap-bar p { color: #1F1F1F; font-weight: 700; font-size: 16px; }
+.ap-bar .ap-btn { min-height: 50px; padding: 0 36px; }
+.ap-bar.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+
+.ap-page .site-footer { padding-bottom: 40px; }
+
+@media (max-width: 860px) {
+  .ap-perk-list { grid-template-columns: minmax(0, 1fr); }
+  .ap-step-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ap-top__ask { font-size: 13px; }
+  .ap-hero { padding: 72px 0 96px; }
+  .ap-perks, .ap-steps, .ap-apply { padding: 80px 0; }
+  .ap-step-list { grid-template-columns: minmax(0, 1fr); }
+  .ap-form, .ap-done { padding: 28px 20px; }
+  .ap-privacy dl { grid-template-columns: minmax(0, 1fr); }
+  .ap-bar { bottom: 10px; }
+  .ap-bar__in { margin: 0 10px; padding: 10px 10px 10px 16px; }
+  .ap-bar p { font-size: 14px; }
+  .ap-bar .ap-btn { padding: 0 18px; font-size: 15px; }
+}
