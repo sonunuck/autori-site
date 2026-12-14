@@ -81,7 +81,7 @@ var APPLY_CONFIG = {
         window.goatcounter.count({ path: 'apply-submit', title: '우선 상담 신청', event: true });
       }
     }).catch(function () {
-      btn.disabled = false; btn.textContent = '우선 상담 신청하기';
+      btn.disabled = false; btn.textContent = '우선 신청하기';
       showError('보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 010-5906-7514로 전화 주세요.');
     });
   });
