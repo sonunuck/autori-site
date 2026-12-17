@@ -66,7 +66,17 @@ var APPLY_CONFIG = {
     checked('interest').forEach(function (v) { put('interest', v); });
     checked('when').forEach(function (v) { put('when', v); });
     checked('budget').forEach(function (v) { put('budget', v); });
-    put('pain', val('pain'));
+    /* 하시는 일·셀러 답은 설문지 칸을 새로 만들지 않고 '손이 가장 많이 가는 일' 맨 앞에 붙여 보낸다 (2026-12-18) */
+    var head = [];
+    var biz = checked('biz')[0];
+    if (biz) head.push('[하시는 일] ' + biz);
+    if (biz === '온라인 셀러 (위탁·사입)' || biz === '도매 + 온라인') {
+      if (checked('markets').length) head.push('[마켓] ' + checked('markets').join(', '));
+      if (checked('orders').length) head.push('[하루 주문] ' + checked('orders')[0]);
+      if (checked('suppliers').length) head.push('[공급사] ' + checked('suppliers')[0]);
+      if (checked('longest').length) head.push('[제일 오래 걸리는 일] ' + checked('longest')[0]);
+    }
+    put('pain', head.length ? head.join(' / ') + '\n---\n' + val('pain') : val('pain'));
     put('source', val('source'));
     put('path', (location.pathname + location.search).slice(0, 200));
     put('consent', C.CONSENT);
@@ -111,5 +121,19 @@ var APPLY_CONFIG = {
     if (opt) { opt.textContent = v === '이메일' ? '*' : '(선택)'; opt.className = v === '이메일' ? 'req' : 'opt'; }
   }
   form.addEventListener('change', function (e) { if (e.target.name === 'contact') sync(); });
+  sync();
+})();
+
+/* '어떤 일을 하세요?'에서 셀러·도매를 고르면 셀러 질문 4개를 보임 (2026-12-18) */
+(function () {
+  var form = document.getElementById('apply-form'); if (!form) return;
+  var box = document.getElementById('seller-box'); if (!box) return;
+  function sync() {
+    var c = form.querySelector('input[name="biz"]:checked'); var v = c ? c.value : '';
+    var on = v === '온라인 셀러 (위탁·사입)' || v === '도매 + 온라인';
+    box.hidden = !on;
+    if (!on) box.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+  }
+  form.addEventListener('change', function (e) { if (e.target.name === 'biz') sync(); });
   sync();
 })();
